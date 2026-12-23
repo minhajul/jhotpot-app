@@ -1,6 +1,7 @@
 import { About } from '@/components/About';
 import { Bench } from '@/components/Bench';
 import { CaptureScene } from '@/components/CaptureScene';
+import { Drawing } from '@/components/Drawing';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
@@ -19,6 +20,7 @@ export default function Home() {
         <CaptureScene />
         <Bench />
         <Modes />
+        <Drawing />
         <PdfCuts />
         <About />
       </main>

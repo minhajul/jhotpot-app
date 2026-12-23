@@ -274,6 +274,15 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 .actions-bar em { padding: .5em .85em .36em; border-radius: .5em; background: #0a66e8; color: #fff; font-style: normal; font-weight: 600; }
 .preview .toolbar { font-size: 1.05cqw; }
 
+/* Drawing on a capture. */
+.drawing { margin-top: var(--gap); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 100px); align-items: center; }
+.drawing figure { container-type: inline-size; }
+.drawing canvas { width: 100%; aspect-ratio: 720 / 323; }
+.drawing .toolbar { font-size: clamp(8px, 1.9cqw, 15px); }
+.drawing figcaption { margin-top: 14px; }
+.drawing h2 { margin-bottom: .45em; }
+.drawing p + p { margin-top: 1em; }
+
 /* Where a page ends. */
 .cuts { margin-top: var(--gap); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 48px); align-items: end; }
 .cuts h2 { font-size: clamp(2.5rem, 4vw, 3.9rem); margin-bottom: .45em; }
@@ -320,6 +329,8 @@ footer .fine span { margin-left: auto; }
 
 @media (max-width: 980px) {
   .overlap > div, .cuts { grid-template-columns: minmax(0, 1fr); }
+  .drawing { grid-template-columns: minmax(0, 1fr); }
+  .drawing > div { order: -1; }
   .cuts { row-gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cuts > div { grid-column: 1 / -1; }
 }

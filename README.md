@@ -36,6 +36,7 @@ and Speed Insights off, or change that sentence in `components/Footer.tsx`. The 
 | `lib/scene.ts`        | The capture that runs while you scroll                                |
 | `lib/bench.ts`        | The tool for lining up two pictures                                   |
 | `lib/desk.ts`         | The three kinds of capture                                            |
+| `lib/marks.ts`        | The capture that is drawn on                                          |
 | `lib/cuts.ts`         | The PDF page break                                                    |
 | `lib/theme.ts`        | Light and dark: follows the system until a visitor uses the button    |
 | `lib/motion.ts`       | Easing, and following the scroll position smoothly                    |
