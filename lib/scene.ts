@@ -9,7 +9,7 @@ type Elements = {
   stage: HTMLElement;
   /** Inside of the Mac window. */
   view: HTMLElement;
-  /** Room for the joined image. */
+  /** Room for the joined image in the app's panel. */
   pile: HTMLElement;
   /** Layer for everything that flies. */
   flight: HTMLElement;
@@ -62,7 +62,12 @@ export function startScene(
     rings.push(add(el, 'ring'));
     return el;
   });
-  const match = add(flight, 'match');
+  // As in the app: the last two views in yellow and blue, and green where they were joined.
+  const sheets = shots.map(() => {
+    const el = add(flight, 'sheet');
+    return { el, last: add(el, 'last'), now: add(el, 'now') };
+  });
+  const joints = shots.map(() => add(flight, 'joint'));
   const tag = add(flight, 'tag');
   const marks = shots.slice(1).map((shot) => {
     const el = add(flight, 'mark');
@@ -100,8 +105,6 @@ export function startScene(
       height: box.height,
       from: place(view),
       pile: place(pileEl),
-      // Leaves space for the distances beside the pile.
-      margin: innerWidth > 760 ? 150 : 0,
     };
   };
   let at = measure();
@@ -121,14 +124,13 @@ export function startScene(
     scroller.style.transform = `translate3d(0, ${(-y / H) * 100}%, 0)`;
     const now = clamp(Math.floor(t), 0, shots.length - 1);
     snap.style.opacity = `${Math.sin(clamp((t - now - TAKE + 0.12) / 0.24) * Math.PI)}`;
-    snap.style.borderColor = now % 2 ? 'var(--blue)' : 'var(--yellow)';
 
     // The pile shrinks as it grows, so that all of it always fits. This is a minimum of the two
     // limits with a soft corner, so that the change from one to the other cannot be seen.
-    const [wide, high] = [(pile.width - at.margin) / W, pile.height / tall];
+    const [wide, high] = [pile.width / W, pile.height / tall];
     const k = (wide ** -10 + high ** -10) ** -0.1;
     const left = pile.left + (pile.width - W * k) / 2;
-    const top = pile.top + (pile.height - tall * k) / 2;
+    const { top } = pile;
 
     let captured = 0;
     let joint = 0;
@@ -144,6 +146,7 @@ export function startScene(
       const x = from.left + (left - from.left) * p;
       const y1 = from.top + (top + shot.y * k - from.top) * p - Math.sin(p * Math.PI) * 30;
       style.transform = `translate3d(${x}px, ${y1}px, 0) scale(${scale})`;
+      style.zIndex = u < LAND ? '1' : ''; // Above the colours of those that have landed.
       const wipe = glide(u, 0.94, 1.16);
       style.clipPath = i && wipe ? `inset(${shot.seam * wipe}px 0 0)` : 'none';
       const loose = `${glide(u, TAKE, TAKE + 0.14) * (1 - glide(u, 0.72, 0.94))}`;
@@ -152,30 +155,47 @@ export function startScene(
       if (i && p > 0) joint = i;
     });
 
-    // The rows that two pictures share.
+    // A view turns from blue to yellow when the next one lands. All colour goes at the end.
+    const landed = (i: number) => glide(t - i, 0.68, 0.88);
+    const done = between(t, shots.length + 0.02, shots.length + 0.3);
+    shots.forEach((shot, i) => {
+      const [first, second, third] = [landed(i), landed(i + 1), landed(i + 2)];
+      const blue = first * (1 - second) * (1 - done);
+      const yellow = second * (1 - third) * (1 - done);
+      const { el, last, now } = sheets[i];
+      el.style.visibility = live && blue + yellow > 0 ? 'visible' : 'hidden';
+      el.style.transform = `translate3d(${left}px, ${top + shot.y * k}px, 0) scale(${k})`;
+      now.style.opacity = `${blue}`;
+      last.style.opacity = `${yellow}`;
+      if (!i) return;
+      const green = blue * 0.75;
+      const height = (shots[i - 1].y + V - shot.y) * k;
+      const style = joints[i].style;
+      style.visibility = live && green ? 'visible' : 'hidden';
+      style.opacity = `${green}`;
+      style.transform = `translate3d(${left}px, ${top + shot.y * k}px, 0) scale(${(W * k) / 100}, ${height / 100})`;
+    });
+
+    // How far the page moved, on the rows that two pictures share.
     let shown = 0;
     if (joint && live) {
       const [a, b, u] = [shots[joint - 1], shots[joint], t - joint];
       const height = (a.y + V - b.y) * k;
       shown = glide(u, 0.68, 0.84) * (1 - glide(u, 1, 1.17));
-      match.style.transform = `translate3d(${left}px, ${top + b.y * k}px, 0) scale(${(W * k) / 100}, ${height / 100})`;
       const text = `Moved ${b.moved} px`;
       if (tag.textContent !== text) tag.textContent = text;
       tag.style.transform = `translate3d(${left + (W * k) / 2}px, ${top + b.y * k + height / 2}px, 0) translate(-50%, -50%) scale(${0.9 + shown * 0.1})`;
     }
-    match.style.opacity = `${shown * 0.85}`;
     tag.style.opacity = `${shown}`;
-    // Blending is expensive, also when nothing can be seen of it.
-    match.style.visibility = shown ? 'visible' : 'hidden';
 
     marks.forEach((el, i) => {
       const shot = shots[i + 1];
-      const done = between(t, shots.length + 0.05 + i * 0.04, shots.length + 0.3 + i * 0.04);
-      el.style.opacity = `${done}`;
-      el.style.transform = `translate3d(${left + W * k - (1 - done) * 10}px, ${top + (shot.y + shot.seam) * k}px, 0) translateY(-50%)`;
+      const here = between(t, shots.length + 0.05 + i * 0.04, shots.length + 0.3 + i * 0.04);
+      el.style.opacity = `${here}`;
+      el.style.transform = `translate3d(${left + W * k - (1 - here) * 10}px, ${top + (shot.y + shot.seam) * k}px, 0) translateY(-50%)`;
     });
 
-    const text = captured ? `${captured} px captured` : 'Scrolling to the top…';
+    const text = captured ? `${captured.toLocaleString('en')} px\njoined` : 'Going to\nthe top…';
     if (progress.textContent !== text) progress.textContent = text;
     const caption = t < 2.2 ? 0 : t < 4.2 ? 1 : t < shots.length ? 2 : 3;
     captions.forEach((el, i) => el.classList.toggle('on', i === caption));

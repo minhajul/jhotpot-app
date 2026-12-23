@@ -7,11 +7,11 @@ import { usePictures } from '@/lib/usePictures';
 const CAPTIONS = [
   {
     title: 'It does the scrolling',
-    text: 'Jhotpot goes to the top, takes a picture, and moves down by about 70% of the visible height. Then it waits for the page to settle and goes again.',
+    text: 'Jhotpot goes to the top, takes a picture, and moves down by about 70% of the visible height. Then it waits for the page to settle and goes again, while a small panel shows the image growing.',
   },
   {
     title: 'It checks how far it got',
-    text: 'Pages don’t always scroll as far as they’re asked to. So each new picture is compared with the last one, row by row, to find the real distance.',
+    text: 'Pages don’t always scroll as far as they’re asked to. So each new picture is compared with the last one, row by row, to find the real distance. Green is where they were joined.',
   },
   {
     title: 'Sticky bars show up once',
@@ -66,20 +66,23 @@ export function CaptureScene() {
             </div>
             <div className="view" ref={view} />
           </div>
-          <div className="panel">
-            <span ref={progress}>Starting…</span>
+        </div>
+        {/* The app's own panel, larger than it is. */}
+        <div className="panel">
+          <div
+            className="pile"
+            role="img"
+            aria-label="Illustration of the app’s progress panel: overlapping pictures of a long recipe page are joined into one tall image."
+            ref={pile}
+          >
+            <noscript>
+              <img src="/capture.webp" alt="" width={720} height={2700} />
+            </noscript>
+          </div>
+          <div className="status" aria-hidden="true">
+            <span ref={progress}>Finding the page…</span>
             <b>Stop</b>
           </div>
-        </div>
-        <div
-          className="pile"
-          role="img"
-          aria-label="Illustration: overlapping pictures of a long recipe page are joined into one tall image."
-          ref={pile}
-        >
-          <noscript>
-            <img src="/capture.webp" alt="" width={720} height={2700} />
-          </noscript>
         </div>
         <div className="flight" aria-hidden="true" ref={flight} />
       </div>
