@@ -29,6 +29,14 @@ npm run build
 npm start
 ```
 
+## Test
+
+```sh
+npm test
+```
+
+This checks the code that joins the pictures. It needs Node.js 22.18 or later.
+
 ## Deploy
 
 Import the repository at [vercel.com/new](https://vercel.com/new). There is nothing to set up, and
