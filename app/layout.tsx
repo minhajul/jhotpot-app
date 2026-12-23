@@ -7,7 +7,7 @@ const description =
   'A small macOS menu bar app that scrolls a page for you and joins it into one tall screenshot. Native, open source, and it never uses the network.';
 
 export const metadata: Metadata = {
-  title: 'Jhotpot: screenshots of whole pages, for macOS',
+  title: 'Jhotpot: Screenshots of whole pages, for macOS',
   description,
   icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
   openGraph: {
