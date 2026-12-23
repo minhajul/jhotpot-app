@@ -19,8 +19,9 @@ export function PdfCuts() {
       <div>
         <h2 id="cuts-title">PDF pages that end between lines</h2>
         <p>
-          Save PDF splits a tall capture into A4 pages. Where it can, Jhotpot ends a page a little
-          early, so the cut doesn’t go through a line of text.
+          Saved as a PDF, a tall capture is split into pages. Where it can, Jhotpot ends a page a
+          little early, so the cut doesn’t go through a line of text. Pages are A4, but you can
+          choose US Letter or one long page.
         </p>
       </div>
       <figure>

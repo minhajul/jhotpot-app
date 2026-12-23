@@ -2,13 +2,13 @@ import { REPO } from '@/lib/site';
 import { Commands } from './Commands';
 
 const FACTS = [
-  ['Size', 'About 0.5 MB'],
+  ['Size', 'About 0.6 MB'],
   ['CPU when idle', 'Practically none'],
   ['Network', 'Never used. No analytics, no auto-update'],
   ['Made with', 'Rust and Apple’s own frameworks. No web view'],
   [
     'Permissions',
-    'Screen Recording to take pictures. Accessibility to scroll, for entire pages only',
+    'Screen Recording to take pictures. Accessibility to scroll entire pages, and to hide browser tabs if you turn that on',
   ],
 ];
 
@@ -31,9 +31,7 @@ export function About() {
       <div className="yellow">
         <div>
           <h2>Tiny, and never online</h2>
-          <p className="big">
-            It sits in the menu bar and waits for a shortcut. That’s all it does.
-          </p>
+          <p className="big">It sits in the menu bar and waits for a shortcut.</p>
         </div>
         <dl>
           {FACTS.map(([name, value]) => (
@@ -56,8 +54,9 @@ export function About() {
         <div>
           <Commands>{INSTALL}</Commands>
           <p>
-            Then look for the camera viewfinder in the menu bar. There’s no Dock icon. To keep the
-            app, move it to Applications.
+            Then look for two overlapping squares in the menu bar; there’s no Dock icon. The first
+            time, a window explains the permissions and shortcuts. To keep the app, move it to
+            Applications.
           </p>
         </div>
       </div>

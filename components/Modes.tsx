@@ -16,7 +16,7 @@ const MODES: { mode: Mode; name: string; keys: string; what: string }[] = [
     mode: 'window',
     name: 'Active window',
     keys: 'Shift Cmd 2',
-    what: 'The window you’re in, just as it looks now.',
+    what: 'The window you’re in, as it looks now. A setting leaves out browser tabs.',
   },
   {
     mode: 'selection',
@@ -99,14 +99,13 @@ export function Modes() {
             <i />
             <i />
             <i />
-            <svg viewBox="0 0 20 20">
-              <path
-                d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              />
-              <circle cx="10" cy="10" r="3.2" fill="currentColor" />
+            {/* The app's icon, as in its src/look.rs. */}
+            <svg viewBox="0 0 18 18">
+              <g fill="none" stroke="currentColor" strokeWidth="1.4">
+                <rect x="2.7" y="2.2" width="8.6" height="8.1" rx="1.8" />
+                <rect x="6.7" y="7.7" width="8.6" height="8.1" rx="1.8" />
+              </g>
+              <path d="M6 7h6v4H6z" fill="currentColor" />
             </svg>
             <b />
           </div>
@@ -135,8 +134,9 @@ export function Modes() {
           </div>
         </div>
         <figcaption>
-          Each capture opens in a preview. <Keys>Cmd C</Keys> copies it and <Keys>Cmd S</Keys> saves
-          a full-resolution PNG. This is an illustration, not a screenshot of the app.
+          A capture opens in a preview, where <Keys>Cmd C</Keys> copies it and <Keys>Cmd S</Keys>{' '}
+          saves a full-resolution PNG. In Settings you can have it copied or saved to a folder
+          straight away instead. This is an illustration, not a screenshot of the app.
         </figcaption>
       </figure>
     </section>
