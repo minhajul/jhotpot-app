@@ -1,0 +1,46 @@
+'use client';
+
+import { useRef } from 'react';
+import { drawCuts } from '@/lib/cuts';
+import { usePictures } from '@/lib/usePictures';
+
+export function PdfCuts() {
+  const plain = useRef<HTMLDivElement>(null);
+  const clean = useRef<HTMLDivElement>(null);
+
+  usePictures((pictures) => {
+    const cuts = drawCuts(pictures);
+    plain.current!.replaceChildren(...cuts.plain);
+    clean.current!.replaceChildren(...cuts.clean);
+  });
+
+  return (
+    <section className="cuts wrap" aria-labelledby="cuts-title">
+      <div>
+        <h2 id="cuts-title">PDF pages that end between lines</h2>
+        <p>
+          Save PDF splits a tall capture into A4 pages. Where it can, Jhotpot ends a page a little
+          early, so the cut doesn’t go through a line of text.
+        </p>
+      </div>
+      <figure>
+        <div
+          className="cut"
+          role="img"
+          aria-label="Illustration: a page break that slices through a line of the ingredients list."
+          ref={plain}
+        />
+        <figcaption>Cut at exactly A4</figcaption>
+      </figure>
+      <figure>
+        <div
+          className="cut"
+          role="img"
+          aria-label="Illustration: the same page break, moved up into the space above that line."
+          ref={clean}
+        />
+        <figcaption>Cut by Jhotpot</figcaption>
+      </figure>
+    </section>
+  );
+}

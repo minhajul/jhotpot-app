@@ -1,0 +1,88 @@
+'use client';
+
+import { useRef } from 'react';
+import { startScene } from '@/lib/scene';
+import { usePictures } from '@/lib/usePictures';
+
+const CAPTIONS = [
+  {
+    title: 'It does the scrolling',
+    text: 'Jhotpot goes to the top, takes a picture, and moves down by about 70% of the visible height. Then it waits for the page to settle and goes again.',
+  },
+  {
+    title: 'It checks how far it got',
+    text: 'Pages don’t always scroll as far as they’re asked to. So each new picture is compared with the last one, row by row, to find the real distance.',
+  },
+  {
+    title: 'Sticky bars show up once',
+    text: 'The cut goes inside the rows that match. A menu or cookie bar that stays put never matches there, so it isn’t repeated down the page.',
+  },
+  {
+    title: 'Seven pictures, one image',
+    text: 'The recipe site is made up, but the joining is real. Your browser compared these pictures row by row when you opened this page.',
+  },
+];
+
+/** `lib/scene.ts` moves everything in here. React only renders it once. */
+export function CaptureScene() {
+  const scene = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const captions = useRef<HTMLDivElement>(null);
+  const view = useRef<HTMLDivElement>(null);
+  const progress = useRef<HTMLSpanElement>(null);
+  const pile = useRef<HTMLDivElement>(null);
+  const flight = useRef<HTMLDivElement>(null);
+
+  usePictures((pictures) =>
+    startScene(
+      {
+        scene: scene.current!,
+        stage: stage.current!,
+        captions: [...captions.current!.children] as HTMLElement[],
+        view: view.current!,
+        progress: progress.current!,
+        pile: pile.current!,
+        flight: flight.current!,
+      },
+      pictures,
+    ),
+  );
+
+  return (
+    <section className="scene" id="how" aria-label="How it captures an entire page" ref={scene}>
+      <div className="stage wrap" ref={stage}>
+        <div className="captions" ref={captions}>
+          {CAPTIONS.map(({ title, text }) => (
+            <div key={title}>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mac" aria-hidden="true">
+          <div className="window">
+            <div className="bar">
+              <i />
+            </div>
+            <div className="view" ref={view} />
+          </div>
+          <div className="panel">
+            <span ref={progress}>Starting…</span>
+            <b>Stop</b>
+          </div>
+        </div>
+        <div
+          className="pile"
+          role="img"
+          aria-label="Illustration: overlapping pictures of a long recipe page are joined into one tall image."
+          ref={pile}
+        >
+          <noscript>
+            <img src="/capture.webp" alt="" width={720} height={2700} />
+          </noscript>
+        </div>
+        <div className="flight" aria-hidden="true" ref={flight} />
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,28 @@
+import { About } from '@/components/About';
+import { Bench } from '@/components/Bench';
+import { CaptureScene } from '@/components/CaptureScene';
+import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Header';
+import { Hero } from '@/components/Hero';
+import { Modes } from '@/components/Modes';
+import { PdfCuts } from '@/components/PdfCuts';
+
+export default function Home() {
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main">
+        <Hero />
+        <CaptureScene />
+        <Bench />
+        <Modes />
+        <PdfCuts />
+        <About />
+      </main>
+      <Footer />
+    </>
+  );
+}
