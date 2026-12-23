@@ -25,10 +25,8 @@
   --bar-fill: #e4e8ea;
   --bar-dots: #a9b2b7;
   --chrome: #fff;
-  --chrome-foot: #f3f5f6;
   --chrome-ink: #15181a;
   --chrome-muted: #545c61;
-  --chrome-button: #dde2e5;
   --chrome-well: #cdd4d7;
   --menubar: rgb(255 255 255 / .82);
 }
@@ -47,10 +45,8 @@
     --bar-fill: #3a4146;
     --bar-dots: #6b757b;
     --chrome: #282e32;
-    --chrome-foot: #282e32;
     --chrome-ink: #f1f4f4;
     --chrome-muted: #a7b0b5;
-    --chrome-button: #465056;
     --chrome-well: #171b1e;
     --menubar: rgb(24 28 31 / .82);
   }
@@ -68,10 +64,8 @@
   --bar-fill: #3a4146;
   --bar-dots: #6b757b;
   --chrome: #282e32;
-  --chrome-foot: #282e32;
   --chrome-ink: #f1f4f4;
   --chrome-muted: #a7b0b5;
-  --chrome-button: #465056;
   --chrome-well: #171b1e;
   --menubar: rgb(24 28 31 / .82);
 }
@@ -86,13 +80,11 @@
 @property --line { syntax: "<color>"; inherits: true; initial-value: #d3d8d9; }
 @property --panel { syntax: "<color>"; inherits: true; initial-value: #15181a; }
 @property --chrome { syntax: "<color>"; inherits: true; initial-value: #fff; }
-@property --chrome-foot { syntax: "<color>"; inherits: true; initial-value: #f3f5f6; }
 @property --chrome-ink { syntax: "<color>"; inherits: true; initial-value: #15181a; }
 @property --chrome-muted { syntax: "<color>"; inherits: true; initial-value: #545c61; }
-@property --chrome-button { syntax: "<color>"; inherits: true; initial-value: #dde2e5; }
 @property --chrome-well { syntax: "<color>"; inherits: true; initial-value: #cdd4d7; }
-:root { transition: --ground .3s, --ink .3s, --muted .3s, --line .3s, --panel .3s, --chrome .3s, --chrome-foot .3s, --chrome-ink .3s, --chrome-muted .3s, --chrome-button .3s, --chrome-well .3s; }
-.bar { transition: background .3s; }
+:root { transition: --ground .3s, --ink .3s, --muted .3s, --line .3s, --panel .3s, --chrome .3s, --chrome-ink .3s, --chrome-muted .3s, --chrome-well .3s; }
+.bar, .toolbar { transition: background .3s; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -240,21 +232,43 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 .front .bar { border-radius: 1cqw 1cqw 0 0; }
 .front canvas { width: 100%; border-radius: 0 0 1cqw 1cqw; }
 .pick { position: absolute; border: .45cqw solid var(--yellow); outline: .3cqw solid #15181a; border-radius: .4cqw; transition: inset .55s cubic-bezier(.3, .75, .2, 1), border-radius .55s; }
+.pick span { position: absolute; left: 50%; top: calc(100% + .9cqw); translate: -50% 0; padding: .5em .9em .36em; border-radius: 9em; background: #15181a; color: #fff; font-size: 1.05cqw; font-weight: 600; line-height: 1; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+[data-mode="selection"] .pick span { opacity: 1; transition-delay: .35s; }
 [data-mode="page"] .pick { inset: 2.5cqw 0 0; }
 [data-mode="window"] .pick { inset: -.45cqw; border-radius: 1.4cqw; }
-[data-mode="selection"] .pick { inset: 6.2cqw 2.2cqw 13.6cqw 21cqw; }
-.preview { left: 51cqw; top: 6cqw; width: 44cqw; height: 46cqw; display: flex; flex-direction: column; }
-.preview .bar { flex: none; }
-.picture { flex: 1; min-height: 0; overflow: hidden; display: grid; place-items: center; background: var(--chrome-well); }
+[data-mode="selection"] .pick { inset: 6.2cqw 2.2cqw 12.36cqw 21cqw; }
+.preview { left: 49.5cqw; top: 6cqw; width: 46.5cqw; height: 46cqw; display: flex; flex-direction: column; }
+/* Width and height of the picture and width of the map, in cqw. */
+.shown { --pw: 41; --ph: 41.6; --mw: 3.9; position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--chrome-well); }
+.picture { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
 .picture canvas { width: 80%; }
-.picture[data-shows="page"] { place-items: start; }
-.picture[data-shows="page"] canvas { width: 100%; }
-.pan canvas { will-change: transform; animation: pan 5s .7s cubic-bezier(.45, 0, .25, 1) forwards; }
-@keyframes pan { to { transform: translateY(calc(-100% + 39.5cqw)); } }
-.picture[data-shows="selection"] canvas { width: 62%; }
-.buttons { flex: none; display: flex; align-items: center; gap: .6cqw; height: 4cqw; padding-inline: 1.2cqw; font-size: 1.15cqw; line-height: 1; background: var(--chrome-foot); }
-.buttons span { margin-right: auto; color: var(--chrome-muted); }
-.buttons b { padding: .75cqw 1cqw .55cqw; border-radius: .5cqw; background: var(--chrome-button); font-weight: 600; }
+[data-shows="selection"] .picture canvas { width: 62%; }
+[data-shows="page"] .picture { right: auto; width: calc(var(--pw) * 1cqw); place-items: start; }
+[data-shows="page"] .picture canvas { width: 100%; }
+.map { position: absolute; right: 0; top: 0; bottom: 0; left: calc(var(--pw) * 1cqw); padding-top: .8cqw; visibility: hidden; }
+[data-shows="page"] .map { visibility: visible; }
+.map > div { position: relative; overflow: hidden; width: calc(var(--mw) * 1cqw); margin-inline: auto; }
+.map canvas { width: 100%; }
+.map i { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--mw) * var(--ph) / var(--pw) * 1cqw); border: .22cqw solid var(--yellow); background: color-mix(in srgb, var(--yellow) 22%, transparent); box-shadow: 0 0 0 60cqw color-mix(in srgb, var(--chrome-well) 55%, transparent); }
+.pan .picture canvas, .pan .map i { will-change: transform; animation: pan 5s .7s cubic-bezier(.45, 0, .25, 1) forwards; }
+.pan .picture canvas { --to: calc((var(--ph) - var(--pw) * 3.75) * 1cqw); }
+.pan .map i { --to: calc((var(--mw) * 3.75 - var(--mw) * var(--ph) / var(--pw)) * 1cqw); }
+@keyframes pan { to { transform: translateY(var(--to)); } }
+
+.toolbar { flex: none; display: flex; align-items: center; gap: .9em; height: 4em; padding-inline: 1.1em; background: var(--bar-fill); line-height: 1.15; white-space: nowrap; }
+.toolbar > i { width: .85em; height: .85em; margin-right: 2.6em; border-radius: 50%; background: var(--bar-dots); box-shadow: 1.4em 0 var(--bar-dots), 2.8em 0 var(--bar-dots); }
+.title strong, .title span { display: block; }
+.title span { min-height: 1.15em; font-size: .82em; color: var(--chrome-muted); }
+.toolbar svg { display: block; width: 1.35em; height: 1.35em; }
+.tools { display: flex; margin-inline: auto; padding: .16em; border-radius: .55em; background: color-mix(in srgb, var(--chrome-ink) 9%, transparent); }
+.tools b { display: grid; place-items: center; width: 2.15em; height: 1.95em; border-radius: .45em; font-weight: 600; }
+.tools b span { padding-top: .12em; }
+.tools [data-on] { background: var(--chrome); }
+.actions-bar { display: flex; align-items: center; gap: .8em; }
+.actions-bar span { display: flex; align-items: center; }
+.actions-bar span svg + svg { width: .85em; height: .85em; }
+.actions-bar em { padding: .5em .85em .36em; border-radius: .5em; background: #0a66e8; color: #fff; font-style: normal; font-weight: 600; }
+.preview .toolbar { font-size: 1.05cqw; }
 
 /* Where a page ends. */
 .cuts { margin-top: var(--gap); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 48px); align-items: end; }
@@ -343,12 +357,14 @@ footer .fine span { margin-left: auto; }
   .front.window { left: 5cqw; top: 10cqw; width: 62cqw; }
   .front .bar { border-radius: 1.8cqw 1.8cqw 0 0; }
   .pick { border-width: .8cqw; outline-width: .5cqw; }
+  .pick span { font-size: 2.6cqw; top: auto; bottom: calc(100% + 1.4cqw); }
   [data-mode="page"] .pick { inset: 4.4cqw 0 0; }
-  [data-mode="selection"] .pick { inset: 9.8cqw 3.2cqw 20.6cqw 31.6cqw; }
-  .preview.window { left: 16cqw; top: 52cqw; width: 79cqw; height: 70cqw; }
-  .buttons { height: 9cqw; font-size: 2.7cqw; gap: 1.2cqw; padding-inline: 2cqw; }
-  .buttons b { padding: 1.7cqw 1.8cqw 1.2cqw; border-radius: 1.1cqw; }
-  @keyframes pan { to { transform: translateY(calc(-100% + 56.6cqw)); } }
+  [data-mode="selection"] .pick { inset: 9.8cqw 3.2cqw 18.7cqw 31.6cqw; }
+  .preview.window { left: 6cqw; top: 52cqw; width: 89cqw; height: 70cqw; }
+  .preview .toolbar { font-size: 2cqw; }
+  .shown { --pw: 77; --ph: 62; --mw: 8; }
+  [data-shows="window"] .picture canvas { width: 70%; }
+  [data-shows="selection"] .picture canvas { width: 58%; }
 
   dl > div { grid-template-columns: minmax(0, 1fr); }
   .end { grid-template-columns: minmax(0, 1fr); margin-top: 26px; }

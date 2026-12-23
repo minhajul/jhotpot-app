@@ -6,20 +6,28 @@ import { onThemeChange } from './theme';
 const { width: W, view: V } = PAGE;
 const BAR = 44; // Title bar of the captured window.
 
+// The part of the page that is selected: left, top, width and height. The .pick style matches it.
+const AREA = [369, 65, 312, 318] as const;
+const format = (width: number, height: number) =>
+  `${width.toLocaleString('en')} × ${height.toLocaleString('en')}`;
+/** Its size, which the app shows while you drag. */
+export const SELECTION = format(AREA[2], AREA[3]);
+
 export type Mode = 'page' | 'window' | 'selection';
 
 type Elements = {
   /** Page inside the window that is captured. */
   source: HTMLCanvasElement;
-  /** Area of the preview window that shows the result. */
+  /** Part of the preview window below its toolbar. */
   picture: HTMLElement;
   result: HTMLCanvasElement;
+  map: HTMLCanvasElement;
   size: HTMLElement;
 };
 
 /** Fills the desktop illustration. Returns `show`, which fades over to another kind of capture. */
 export function startDesk(
-  { source, picture, result, size }: Elements,
+  { source, picture, result, map, size }: Elements,
   { scale: S, view, tall }: Pictures,
 ) {
   const top = view(0);
@@ -38,7 +46,7 @@ export function startDesk(
     const c = el.getContext('2d')!;
     c.scale(S, S);
     draw(c);
-    return `${width} × ${height} px`;
+    return `${format(width, height)} px`;
   };
 
   const results: Record<Mode, () => string> = {
@@ -62,7 +70,7 @@ export function startDesk(
         c.drawImage(top, 0, BAR, W, V);
       }),
     selection: () => {
-      const [x, y, w, h] = [369, 65, 312, 340];
+      const [x, y, w, h] = AREA;
       return paint(result, w, h, (c) =>
         c.drawImage(top, x * S, y * S, w * S, h * S, 0, 0, w, h),
       );
@@ -70,6 +78,10 @@ export function startDesk(
   };
 
   paint(source, W, V, (c) => c.drawImage(top, 0, 0, W, V));
+  const small = 200 / W;
+  paint(map, W * small, (whole.height / S) * small, (c) =>
+    c.drawImage(whole, 0, 0, W * small, (whole.height / S) * small),
+  );
 
   let turn = 0;
   let shown: Mode | undefined;

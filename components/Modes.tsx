@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { startDesk, type Mode } from '@/lib/desk';
+import { SELECTION, startDesk, type Mode } from '@/lib/desk';
 import { usePictures } from '@/lib/usePictures';
 import { Keys } from './Keys';
+import { Toolbar } from './Toolbar';
 
 const MODES: { mode: Mode; name: string; keys: string; what: string }[] = [
   {
@@ -34,6 +35,7 @@ export function Modes() {
   const source = useRef<HTMLCanvasElement>(null);
   const picture = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLCanvasElement>(null);
+  const map = useRef<HTMLCanvasElement>(null);
   const size = useRef<HTMLSpanElement>(null);
 
   usePictures((pictures) => {
@@ -42,6 +44,7 @@ export function Modes() {
         source: source.current!,
         picture: picture.current!,
         result: result.current!,
+        map: map.current!,
         size: size.current!,
       },
       pictures,
@@ -114,22 +117,23 @@ export function Modes() {
               <i />
             </div>
             <canvas ref={source} />
-            <div className="pick" />
+            <div className="pick">
+              <span>{SELECTION}</span>
+            </div>
           </div>
           <div className="window preview">
-            <div className="bar">
-              <i />
-              <span>Jhotpot</span>
-            </div>
-            <div className="picture" ref={picture}>
-              <canvas ref={result} />
-            </div>
-            <div className="buttons">
-              <span ref={size} />
-              <b>Copy</b>
-              <b>Save PNG</b>
-              <b>Save PDF</b>
-              <b>Close</b>
+            <Toolbar sizeRef={size} />
+            <div className="shown" ref={picture}>
+              <div className="picture">
+                <canvas ref={result} />
+              </div>
+              {/* The whole page at a glance, next to long captures. */}
+              <div className="map">
+                <div>
+                  <canvas ref={map} />
+                  <i />
+                </div>
+              </div>
             </div>
           </div>
         </div>
