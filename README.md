@@ -37,6 +37,7 @@ and Speed Insights off, or change that sentence in `components/Footer.tsx`. The 
 | `lib/bench.ts`        | The tool for lining up two pictures                                   |
 | `lib/desk.ts`         | The three kinds of capture                                            |
 | `lib/cuts.ts`         | The PDF page break                                                    |
+| `lib/theme.ts`        | Light and dark: follows the system until a visitor uses the button    |
 | `lib/motion.ts`       | Easing, and following the scroll position smoothly                    |
 | `lib/stitch.ts`       | A short TypeScript version of the app's `stitch.rs` and page breaks   |
 | `lib/recipe.ts`       | Draws the made-up recipe page                                         |

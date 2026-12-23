@@ -1,6 +1,7 @@
 import { isCalm } from './motion';
 import type { Pictures } from './pictures';
 import { PAGE } from './recipe';
+import { onThemeChange } from './theme';
 
 const { width: W, view: V } = PAGE;
 const BAR = 44; // Title bar of the captured window.
@@ -23,6 +24,7 @@ export function startDesk(
 ) {
   const top = view(0);
   const whole = tall();
+  const css = getComputedStyle(result);
 
   /** Gives the canvas a new size and content. Returns the size in pixels at scale 1. */
   const paint = (
@@ -49,9 +51,9 @@ export function startDesk(
         c.beginPath();
         c.roundRect(0, 0, W, V + BAR, 18);
         c.clip();
-        c.fillStyle = '#e4e8ea';
+        c.fillStyle = css.getPropertyValue('--bar-fill');
         c.fillRect(0, 0, W, BAR);
-        c.fillStyle = '#a9b2b7';
+        c.fillStyle = css.getPropertyValue('--bar-dots');
         for (const x of [26, 50, 74]) {
           c.beginPath();
           c.arc(x, BAR / 2, 7, 0, 7);
@@ -70,6 +72,12 @@ export function startDesk(
   paint(source, W, V, (c) => c.drawImage(top, 0, 0, W, V));
 
   let turn = 0;
+  let shown: Mode | undefined;
+  // The title bar of the captured window has the colours of the theme.
+  const stopTheme = onThemeChange(() => {
+    if (shown === 'window') results.window();
+  });
+
   return {
     async show(mode: Mode) {
       const id = ++turn;
@@ -85,6 +93,7 @@ export function startDesk(
       picture.classList.remove('pan');
       picture.dataset.shows = mode;
       size.textContent = results[mode]();
+      shown = mode;
       result.getAnimations().forEach((a) => a.cancel());
       if (isCalm()) return;
       result.animate({ opacity: [0, 1] }, { duration: 420, easing: 'ease-out' });
@@ -92,6 +101,7 @@ export function startDesk(
     },
     stop() {
       turn++;
+      stopTheme();
       result.getAnimations().forEach((a) => a.cancel());
     },
   };

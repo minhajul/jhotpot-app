@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { GROUND, THEME_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
 const description =
@@ -22,15 +23,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { color: '#f1f3f2', media: '(prefers-color-scheme: light)' },
-    { color: '#121517', media: '(prefers-color-scheme: dark)' },
+    { color: GROUND.light, media: '(prefers-color-scheme: light)' },
+    { color: GROUND.dark, media: '(prefers-color-scheme: dark)' },
   ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // The script below may add an attribute before React starts.
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
         <noscript>
           <link rel="stylesheet" href="/no-js.css" />

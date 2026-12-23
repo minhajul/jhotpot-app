@@ -1,2 +1,2 @@
 /* The interactive parts need JavaScript. Without it, hide them instead of showing empty boxes. */
-.bench-wrap, .modes figure, .cuts figure, .captions > :last-child { display: none; }
+.theme, .bench-wrap, .modes figure, .cuts figure, .captions > :last-child { display: none; }

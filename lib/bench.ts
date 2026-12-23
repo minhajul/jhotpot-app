@@ -2,6 +2,7 @@ import { clamp, ease, isCalm, smooth } from './motion';
 import { STEP, readView, type Pictures } from './pictures';
 import { PAGE } from './recipe';
 import { align, differing } from './stitch';
+import { onThemeChange } from './theme';
 
 const { width: W, view: V } = PAGE;
 
@@ -186,8 +187,7 @@ export function startBench(
   loose(0);
   const sizes = new ResizeObserver(draw);
   sizes.observe(el.parentElement!);
-  const dark = matchMedia('(prefers-color-scheme: dark)');
-  dark.addEventListener('change', draw);
+  const stopTheme = onThemeChange(draw);
   el.addEventListener('pointerdown', drag);
 
   return {
@@ -205,7 +205,7 @@ export function startBench(
     stop() {
       run++;
       sizes.disconnect();
-      dark.removeEventListener('change', draw);
+      stopTheme();
       el.removeEventListener('pointerdown', drag);
     },
   };
