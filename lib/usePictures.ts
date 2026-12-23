@@ -20,6 +20,5 @@ export function usePictures(setup: (pictures: Pictures) => (() => void) | void) 
       gone = true;
       cleanup?.();
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 }

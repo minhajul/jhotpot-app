@@ -53,8 +53,8 @@ const SPRING = 0.011;
 
 /**
  * Follows the scroll position like a weight on a spring that does not bounce. A mouse wheel moves
- * the page in steps; this never changes speed at once, so they become one movement. Returns `update`, to call after the layout changed, and
- * `stop`.
+ * the page in steps; this never changes speed at once, so they become one movement. Returns
+ * `update`, to call after the layout changed, and `stop`.
  */
 export function follow(part: Part) {
   let value: number | undefined;

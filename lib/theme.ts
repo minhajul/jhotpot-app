@@ -10,7 +10,9 @@ export const GROUND: Record<Theme, string> = { light: '#f1f3f2', dark: '#121517'
  */
 export const THEME_SCRIPT = `try{const t=localStorage.getItem('${KEY}');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}`;
 
-const system = () => matchMedia('(prefers-color-scheme: dark)');
+// Always the same object: a listener can only be removed from the one it was added to.
+let query: MediaQueryList | undefined;
+const system = () => (query ??= matchMedia('(prefers-color-scheme: dark)'));
 const systemTheme = (): Theme => (system().matches ? 'dark' : 'light');
 const chosen = () => document.documentElement.dataset.theme as Theme | undefined;
 const listeners = new Set<() => void>();
