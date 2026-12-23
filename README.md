@@ -1,4 +1,4 @@
-# Jhotpot website
+# Jhotpot
 
 The landing page for [Jhotpot](https://github.com/minhajul/jhotpot), a small Mac menu bar app that
 captures a whole scrolling page in one screenshot.
