@@ -33,6 +33,7 @@ export function Modes() {
   const [seen, setSeen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const source = useRef<HTMLCanvasElement>(null);
+  const area = useRef<HTMLDivElement>(null);
   const picture = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLCanvasElement>(null);
   const map = useRef<HTMLCanvasElement>(null);
@@ -42,6 +43,7 @@ export function Modes() {
     const started = startDesk(
       {
         source: source.current!,
+        area: area.current!,
         picture: picture.current!,
         result: result.current!,
         map: map.current!,
@@ -123,8 +125,8 @@ export function Modes() {
           </div>
           <div className="window preview">
             <Toolbar sizeRef={size} />
-            <div className="shown" ref={picture}>
-              <div className="picture">
+            <div className="shown" ref={area}>
+              <div className="picture" ref={picture}>
                 <canvas ref={result} />
               </div>
               {/* The whole page at a glance, next to long captures. */}

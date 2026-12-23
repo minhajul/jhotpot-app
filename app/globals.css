@@ -249,13 +249,14 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 [data-shows="selection"] .picture canvas { width: 62%; }
 [data-shows="page"] .picture { right: auto; width: calc(var(--pw) * 1cqw); place-items: start; }
 [data-shows="page"] .picture canvas { width: 100%; }
+[data-shows="page"] .picture canvas:not(.whole), .shown:not([data-shows="page"]) .whole { display: none; }
 .map { position: absolute; right: 0; top: 0; bottom: 0; left: calc(var(--pw) * 1cqw); padding-top: .8cqw; visibility: hidden; }
 [data-shows="page"] .map { visibility: visible; }
 .map > div { position: relative; overflow: hidden; width: calc(var(--mw) * 1cqw); margin-inline: auto; }
 .map canvas { width: 100%; }
 .map i { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--mw) * var(--ph) / var(--pw) * 1cqw); border: .22cqw solid var(--yellow); background: color-mix(in srgb, var(--yellow) 22%, transparent); box-shadow: 0 0 0 60cqw color-mix(in srgb, var(--chrome-well) 55%, transparent); }
-.pan .picture canvas, .pan .map i { will-change: transform; animation: pan 5s .7s cubic-bezier(.45, 0, .25, 1) forwards; }
-.pan .picture canvas { --to: calc((var(--ph) - var(--pw) * 3.75) * 1cqw); }
+.pan .whole, .pan .map i { will-change: transform; animation: pan 5s .7s cubic-bezier(.45, 0, .25, 1) forwards; }
+.pan .whole { --to: calc((var(--ph) - var(--pw) * 3.75) * 1cqw); }
 .pan .map i { --to: calc((var(--mw) * 3.75 - var(--mw) * var(--ph) / var(--pw)) * 1cqw); }
 @keyframes pan { to { transform: translateY(var(--to)); } }
 

@@ -9,12 +9,18 @@ const [WIDTH, BEFORE, AFTER] = [330, 140, 120];
 /** The first page break of the PDF, cut at the exact height and as the app does it. */
 export function drawCuts({ scale: S, tall }: Pictures) {
   const whole = tall();
-  const height = whole.height / S;
-  const small = makeCanvas(W, height, 1, (c) => c.drawImage(whole, 0, 0, W, height), {
-    willReadFrequently: true,
-  });
-  const pixels = small.getContext('2d')!.getImageData(0, 0, W, height);
-  const [first] = splitPages(pixels, Math.floor((W * 841.89) / 595.28));
+  // One row more than a page is enough to find where the first one ends.
+  const page = Math.floor((W * 841.89) / 595.28);
+  const [width, height] = [W * S, (page + 1) * S];
+  const small = makeCanvas(
+    W,
+    page + 1,
+    1,
+    (c) => c.drawImage(whole, 0, 0, width, height, 0, 0, W, page + 1),
+    { willReadFrequently: true },
+  );
+  const pixels = small.getContext('2d')!.getImageData(0, 0, W, page + 1);
+  const [first] = splitPages(pixels, page);
 
   const piece = (from: number, rows: number, size: number) =>
     makeCanvas(WIDTH, size, S, (c) =>

@@ -19,6 +19,8 @@ type Elements = {
   /** Page inside the window that is captured. */
   source: HTMLCanvasElement;
   /** Part of the preview window below its toolbar. */
+  area: HTMLElement;
+  /** The picture in it, without the map. */
   picture: HTMLElement;
   result: HTMLCanvasElement;
   map: HTMLCanvasElement;
@@ -27,10 +29,9 @@ type Elements = {
 
 /** Fills the desktop illustration. Returns `show`, which fades over to another kind of capture. */
 export function startDesk(
-  { source, picture, result, map, size }: Elements,
+  { source, area, picture, result, map, size }: Elements,
   { scale: S, view, tall }: Pictures,
 ) {
-  const top = view(0);
   const whole = tall();
   const css = getComputedStyle(result);
 
@@ -49,11 +50,13 @@ export function startDesk(
     return `${format(width, height)} px`;
   };
 
+  // The entire page is shown itself, next to the canvas for the other two. A copy would be large.
+  whole.className = 'whole';
+  result.after(whole);
+  paint(source, W, V, (c) => c.drawImage(view(0), 0, 0, W, V));
+
   const results: Record<Mode, () => string> = {
-    page: () => {
-      const height = whole.height / S;
-      return paint(result, W, height, (c) => c.drawImage(whole, 0, 0, W, height));
-    },
+    page: () => `${format(W, whole.height / S)} px`,
     window: () =>
       paint(result, W, V + BAR, (c) => {
         c.beginPath();
@@ -67,17 +70,16 @@ export function startDesk(
           c.arc(x, BAR / 2, 7, 0, 7);
           c.fill();
         }
-        c.drawImage(top, 0, BAR, W, V);
+        c.drawImage(source, 0, BAR, W, V);
       }),
     selection: () => {
       const [x, y, w, h] = AREA;
       return paint(result, w, h, (c) =>
-        c.drawImage(top, x * S, y * S, w * S, h * S, 0, 0, w, h),
+        c.drawImage(source, x * S, y * S, w * S, h * S, 0, 0, w, h),
       );
     },
   };
 
-  paint(source, W, V, (c) => c.drawImage(top, 0, 0, W, V));
   const small = 200 / W;
   paint(map, W * small, (whole.height / S) * small, (c) =>
     c.drawImage(whole, 0, 0, W * small, (whole.height / S) * small),
@@ -94,27 +96,28 @@ export function startDesk(
     async show(mode: Mode) {
       const id = ++turn;
       if (!isCalm()) {
-        const now = getComputedStyle(result).opacity;
-        const fade = result.animate(
+        const now = getComputedStyle(picture).opacity;
+        const fade = picture.animate(
           { opacity: [now, '0'] },
           { duration: 160, easing: 'ease-out', fill: 'forwards' },
         );
         await fade.finished.catch(() => {});
         if (id !== turn) return;
       }
-      picture.classList.remove('pan');
-      picture.dataset.shows = mode;
+      area.classList.remove('pan');
+      area.dataset.shows = mode;
       size.textContent = results[mode]();
       shown = mode;
-      result.getAnimations().forEach((a) => a.cancel());
+      picture.getAnimations().forEach((a) => a.cancel());
       if (isCalm()) return;
-      result.animate({ opacity: [0, 1] }, { duration: 420, easing: 'ease-out' });
-      picture.classList.toggle('pan', mode === 'page');
+      picture.animate({ opacity: [0, 1] }, { duration: 420, easing: 'ease-out' });
+      area.classList.toggle('pan', mode === 'page');
     },
     stop() {
       turn++;
       stopTheme();
-      result.getAnimations().forEach((a) => a.cancel());
+      picture.getAnimations().forEach((a) => a.cancel());
+      whole.remove();
     },
   };
 }

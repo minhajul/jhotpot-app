@@ -43,11 +43,11 @@ const makeShade = () =>
 /** The pinned scene: a window that scrolls, and the pictures that fly off it and join. */
 export function startScene(
   { scene, stage, view, pile: pileEl, flight, progress, captions }: Elements,
-  { scale, page, header, footer, shots, view: takeView }: Pictures,
+  { page, header, footer, shots, view: takeView }: Pictures,
 ) {
-  const scroller = makeCanvas(W, H, scale, (c) => c.drawImage(page, 0, 0, W, H));
-  scroller.className = 'scroller';
-  view.replaceChildren(scroller, header, footer);
+  // The originals, not copies: they are large, and others only read from them.
+  page.className = 'scroller';
+  view.replaceChildren(page, header, footer);
   const snap = add(view, 'snap');
 
   flight.replaceChildren();
@@ -121,7 +121,7 @@ export function startScene(
     const flown = shots.map((_, i) => glide(t - i, TAKE, LAND));
     const y = scrolled(t - TAKE);
     const tall = grown(t - LAND);
-    scroller.style.transform = `translate3d(0, ${(-y / H) * 100}%, 0)`;
+    page.style.transform = `translate3d(0, ${(-y / H) * 100}%, 0)`;
     const now = clamp(Math.floor(t), 0, shots.length - 1);
     snap.style.opacity = `${Math.sin(clamp((t - now - TAKE + 0.12) / 0.24) * Math.PI)}`;
 
