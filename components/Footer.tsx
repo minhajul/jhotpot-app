@@ -1,4 +1,4 @@
-import { REPO } from '@/lib/site';
+import { AUTHOR, REPO } from '@/lib/site';
 import { PageLength } from './PageLength';
 import { Word } from './Word';
 
@@ -12,10 +12,15 @@ export function Footer() {
         </p>
         <PageLength />
       </div>
-      <p className="fine">
-        <a href={REPO}>Source</a> <a href={`${REPO}/blob/main/LICENSE`}>MIT license</a>{' '}
-        <span>This page has no trackers and loads nothing from other sites.</span>
-      </p>
+      <div className="fine">
+        <p>
+          © 2026 <a href={AUTHOR.url}>{AUTHOR.name}</a>
+        </p>
+        <p>This page has no trackers and loads nothing from other sites.</p>
+        <p className="links">
+          <a href={REPO}>GitHub</a> <a href={`${REPO}/blob/main/LICENSE`}>MIT license</a>
+        </p>
+      </div>
     </footer>
   );
 }
