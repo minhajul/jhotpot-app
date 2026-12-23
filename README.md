@@ -45,7 +45,7 @@ If you add your own domain, deploy once more so that link previews use it.
   block it.
 - **Fonts** are cached for a year. Give a changed font file a new name.
 
-## Credits
+## License
 
-The font is [Anek Bangla](https://github.com/EkType/Anek), under the
+[MIT](LICENSE). The font, [Anek Bangla](https://github.com/EkType/Anek), has its own: the
 [SIL Open Font License](public/fonts/OFL.txt).
