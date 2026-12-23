@@ -14,9 +14,6 @@ export function Header({ links = true }: { links?: boolean }) {
             <a className="wide" href="#how">
               How it works
             </a>
-            <a className="wide" href="#install">
-              Install
-            </a>
             <a href={REPO}>GitHub</a>
           </nav>
         )}
