@@ -175,6 +175,13 @@ export default function Privacy() {
               <a href="https://vercel.com/legal/privacy-policy">privacy policy</a> says what it does
               with them.
             </p>
+            <p>
+              The download comes from GitHub, so GitHub sees that request in the same way. It has{' '}
+              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+                its own privacy statement
+              </a>
+              .
+            </p>
           </div>
         </section>
 

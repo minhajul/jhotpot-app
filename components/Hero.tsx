@@ -1,4 +1,4 @@
-import { REPO } from '@/lib/site';
+import { DownloadButton } from './DownloadButton';
 import { Headline } from './Headline';
 
 export function Hero() {
@@ -12,12 +12,15 @@ export function Hero() {
         </p>
         <div>
           <p className="actions">
-            <a className="button" href="#install">
-              Build it from source
-            </a>
-            <a href={REPO}>Read the code</a>
+            <DownloadButton />
+            <a href="#install">How to install it</a>
           </p>
-          <p className="fine">For macOS 14 or later. Free, MIT licensed.</p>
+          <p className="fine">
+            For Macs with Apple silicon (M1 or later) and macOS 14 or later. Not for Intel Macs.
+          </p>
+          <p className="fine">
+            Free, MIT licensed, about 0.8 MB. Or <a href="#build">build it from source</a>.
+          </p>
         </div>
       </div>
     </section>

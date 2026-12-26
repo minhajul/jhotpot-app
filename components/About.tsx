@@ -1,8 +1,9 @@
 import { REPO } from '@/lib/site';
-import { Commands } from './Commands';
+import { Install } from './Install';
 
 const FACTS = [
   ['Size', 'About 0.8 MB'],
+  ['Works on', 'Macs with Apple silicon (M1 or later) and macOS 14 or later'],
   ['CPU when idle', 'Practically none'],
   ['Network', 'Never used. No analytics, no auto-update'],
   ['Made with', 'Rust and Apple’s own frameworks. No web view'],
@@ -20,11 +21,6 @@ const LIMITS = [
   'The scrollbar is removed from the picture, but not always. It can stay if it lies on something colourful, or if your Mac always shows scrollbars.',
   'It only scrolls vertically, and stops at 40,000 pixels.',
 ];
-
-const INSTALL = `git clone ${REPO}.git
-cd jhotpot
-./build.sh
-open dist/Jhotpot.app`;
 
 /** A yellow frame, a blue frame, and the install steps in green where they overlap. */
 export function About() {
@@ -44,24 +40,7 @@ export function About() {
           ))}
         </dl>
       </div>
-      <div className="green" id="install">
-        <div>
-          <h2>Build it yourself</h2>
-          <p>
-            There’s no download yet. You need macOS 14 or later,{' '}
-            <a href="https://rustup.rs">Rust</a>, and Apple’s Command Line Tools (
-            <code>xcode-select --install</code>).
-          </p>
-        </div>
-        <div>
-          <Commands name="Install commands">{INSTALL}</Commands>
-          <p>
-            Then look for two overlapping squares in the menu bar; there’s no Dock icon. The first
-            time, the settings open to help you with the permissions. To keep the app, move it to
-            Applications.
-          </p>
-        </div>
-      </div>
+      <Install />
       <div className="blue">
         <div>
           <h2>It’s new, so expect rough edges</h2>

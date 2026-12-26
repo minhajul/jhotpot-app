@@ -47,7 +47,8 @@ If you add your own domain, deploy once more so that link previews use it.
 ## Good to know
 
 - **Facts about the app** come from [its README](https://github.com/minhajul/jhotpot#readme). Change
-  this page when they change, above all the install steps once there is a download.
+  this page when they change. The install steps are in both, so keep those the same.
+- **The download button** always gets the newest release of the app from GitHub.
 - **The privacy policy** at `/privacy` makes promises about the app, and the app links to it. Check them
   against the app's code when it changes, and update the date.
 - **No trackers:** the footer and the privacy policy promise this, so leave Vercel's Web Analytics and Speed Insights off.
