@@ -153,8 +153,9 @@ export default function Privacy() {
           <h2>Removing everything</h2>
           <div>
             <p>
-              Quit Jhotpot and move it to the Trash. Then run this in Terminal to remove its
-              permissions and settings:
+              Quit Jhotpot and move it to the Trash, or run <code>brew uninstall jhotpot</code> if
+              you installed it with Homebrew. Then run this in Terminal to remove its permissions
+              and settings:
             </p>
             <Commands name="Commands that remove permissions and settings">{REMOVE}</Commands>
             <p>The pictures you saved stay until you delete them.</p>
@@ -180,7 +181,9 @@ export default function Privacy() {
               <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
                 its own privacy statement
               </a>
-              .
+              . Homebrew gets the app from there too. It also collects its own{' '}
+              <a href="https://docs.brew.sh/Analytics">anonymous usage statistics</a>, which you can
+              turn off. Jhotpot has nothing to do with those.
             </p>
           </div>
         </section>

@@ -4,12 +4,15 @@ import { Commands } from './Commands';
 const APPLE_GUIDE =
   'https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac';
 
+const BREW = `brew install minhajul/tap/jhotpot
+jhotpot`;
+
 const BUILD = `git clone ${REPO}.git
 cd jhotpot
 ./build.sh
 open dist/Jhotpot.app`;
 
-/** How to install the download, and how to build the app instead. Keep it in line with its README. */
+/** How to install the download, and two other ways for people who use the Terminal. Keep it in line with its README. */
 export function Install() {
   return (
     <div className="green" id="install">
@@ -62,10 +65,34 @@ export function Install() {
         </ol>
         <p>
           <strong>To update,</strong> quit Jhotpot, download it again and replace the app. It
-          doesn’t look for updates by itself.
+          doesn’t look for updates by itself. If you use <a href="#homebrew">Homebrew</a>, that can
+          install and update it instead.
         </p>
       </div>
-      <div className="build" id="build">
+      <div className="way" id="homebrew">
+        <div>
+          <h3>With Homebrew</h3>
+          <p>
+            For people who already use <a href="https://brew.sh">Homebrew</a>. This is the same app
+            as the download. The second line opens it.
+          </p>
+          <p>
+            macOS only stops apps that are marked as downloads, and Homebrew doesn’t mark this one,
+            so you shouldn’t see the warning. That doesn’t make it safer: Apple hasn’t checked this
+            copy either, so only go on if you trust Jhotpot.
+          </p>
+        </div>
+        <div>
+          <Commands name="Homebrew commands">{BREW}</Commands>
+          <p>
+            <strong>To update,</strong> quit Jhotpot, run <code>brew upgrade jhotpot</code> and open
+            it again. <strong>To remove it,</strong> quit it and run{' '}
+            <code>brew uninstall jhotpot</code>. Homebrew keeps the app in its own folder, not in
+            Applications.
+          </p>
+        </div>
+      </div>
+      <div className="way" id="build">
         <div>
           <h3>Or build it yourself</h3>
           <p>
