@@ -9,13 +9,23 @@ import { Card } from './Stack';
 import { Toolbar } from './Toolbar';
 
 const ORDER: Capture[] = ['bus', 'umbrella', 'rain', 'teacup'];
-/** The file that a card gives away, with the name that Jhotpot suggests. */
-const FILES: Partial<Record<Capture, string>> = {
-  bus: 'Jhotpot 2026-12-26 at 11.47.00',
-  umbrella: 'Jhotpot 2026-12-26 at 09.12.31',
-  rain: 'Jhotpot 2026-12-25 at 18.30.08',
-  teacup: 'Jhotpot 2026-12-25 at 10.05.44',
+/** When a card's picture was taken: how many days ago, and the time. The same as `when` on the card. */
+const TAKEN: Partial<Record<Capture, [days: number, time: string]>> = {
+  bus: [0, '11.47.00'],
+  umbrella: [0, '09.12.31'],
+  rain: [1, '18.30.08'],
+  teacup: [1, '10.05.44'],
 };
+
+/** The file that a card gives away, with the name that Jhotpot suggests. Only call it in the browser. */
+function fileName(capture: Capture) {
+  const [days, time] = TAKEN[capture] ?? [0, '12.00.00'];
+  const day = new Date();
+  day.setDate(day.getDate() - days);
+  const two = (n: number) => `${n}`.padStart(2, '0');
+  const date = `${day.getFullYear()}-${two(day.getMonth() + 1)}-${two(day.getDate())}`;
+  return `Jhotpot ${date} at ${time}.png`;
+}
 
 export function Captures() {
   const [selected, setSelected] = useState<Capture>('umbrella');
@@ -130,7 +140,7 @@ export function Captures() {
               {attached && (
                 <>
                   <CapturePicture capture={attached} width={360} ratio={CARD} />
-                  <span>{FILES[attached]}.png</span>
+                  <span>{fileName(attached)}</span>
                 </>
               )}
             </div>
