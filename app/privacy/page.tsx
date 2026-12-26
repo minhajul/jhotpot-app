@@ -62,6 +62,12 @@ export default function Privacy() {
                 text, and it doesn’t watch what you type.
               </li>
             </ul>
+            <p>
+              Some browsers and other apps only describe their windows when asked. Jhotpot then turns
+              on that app’s own setting for assistive apps, and turns it off again after about a
+              minute. If you quit Jhotpot before that, the setting can stay on until you restart the
+              other app.
+            </p>
           </div>
         </section>
 
@@ -70,8 +76,9 @@ export default function Privacy() {
           <div>
             <p>
               A capture is only in memory until you save it, copy it or drag it somewhere. If you
-              close the window without doing that, Jhotpot asks first, and then it’s gone. In
-              Settings you can have every capture saved or copied right away instead.
+              close the window without doing that, it’s gone. Jhotpot asks first if you have changed
+              it, or if there are several. In Settings you can have every capture saved or copied
+              right away instead.
             </p>
             <p>
               Saved pictures are ordinary PNG or PDF files, in the folder you pick or the one in
