@@ -9,9 +9,12 @@ export function Bench() {
   const slider = useRef<HTMLInputElement>(null);
   const bench = useRef<ReturnType<typeof startBench>>(null);
   const [readout, setReadout] = useState<Readout>();
+  const [blocked, setBlocked] = useState(false);
   const [tooFar, setTooFar] = useState(false);
 
   usePictures((pictures) => {
+    // It would find that nothing matches, so leave it out.
+    if (!pictures.compared) return setBlocked(true);
     const started = startBench(canvas.current!, slider.current!, setReadout, pictures);
     bench.current = started;
     return () => {
@@ -21,7 +24,7 @@ export function Bench() {
   });
 
   return (
-    <section className="wrap bench-wrap" aria-labelledby="try-title">
+    <section className="wrap bench-wrap" aria-labelledby="try-title" hidden={blocked}>
       <div className="bench">
         <div className="try-text">
           <h2 id="try-title">Line one up yourself</h2>

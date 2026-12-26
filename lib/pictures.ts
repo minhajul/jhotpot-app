@@ -15,6 +15,8 @@ export type Pictures = {
   header: HTMLCanvasElement;
   footer: HTMLCanvasElement;
   shots: Shot[];
+  /** Whether the browser let us read the pictures, so that they were really compared. */
+  compared: boolean;
   /** What a window shows when the page is scrolled to `y`. */
   view: (y: number) => HTMLCanvasElement;
   /** All pictures joined. */
@@ -62,6 +64,8 @@ export function readView(y: number): Signature {
 const FIRST = Math.round(V * 0.7);
 export const STEP = Math.round((V - TOP - BOTTOM) * 0.7);
 const MOVES = [417, 344, 339, 341, 342, 317];
+/** Where the comparison finds the seams, for browsers that do not let us read the pictures. */
+const SEAMS = [99, 130, 129, 131, 131, 143];
 
 async function capture() {
   let y = 0;
@@ -79,6 +83,24 @@ async function capture() {
   return shots;
 }
 
+/** The same result without comparing anything. */
+function knownShots() {
+  let y = 0;
+  const shots: Shot[] = [{ y: 0, seam: 0, moved: 0 }];
+  MOVES.forEach((moved, i) => {
+    y += moved;
+    shots.push({ y, seam: SEAMS[i], moved });
+  });
+  return shots;
+}
+
+/** Some privacy settings block reading a canvas, or return noise. Then nothing fits together. */
+async function captureOrKnown() {
+  const shots = await capture().catch(() => []);
+  const compared = MOVES.every((move, i) => shots[i + 1]?.moved === move);
+  return { shots: compared ? shots : knownShots(), compared };
+}
+
 async function build(): Promise<Pictures> {
   await document.fonts.load('800 40px Anek').catch(() => {});
   const scale = innerWidth < 700 ? 1.5 : 2;
@@ -92,7 +114,7 @@ async function build(): Promise<Pictures> {
     c.drawImage(footer, 0, at + V - BOTTOM, W, BOTTOM);
   };
 
-  const shots = await capture();
+  const { shots, compared } = await captureOrKnown();
   let tall: HTMLCanvasElement | undefined;
   return {
     scale,
@@ -100,6 +122,7 @@ async function build(): Promise<Pictures> {
     header,
     footer,
     shots,
+    compared,
     view: (y) => makeCanvas(W, V, scale, (c) => drawView(c, y)),
     tall: () =>
       (tall ??= makeCanvas(W, shots[shots.length - 1].y + V, scale, (c) => {

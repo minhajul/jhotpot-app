@@ -16,6 +16,7 @@ export const glide = (v: number, a: number, b: number) => {
  */
 export function curve(stops: number[]) {
   const last = stops.length - 1;
+  if (last < 1) return () => stops[0];
   const speed = stops.map((stop, i) =>
     i === 0 || i === last ? 0 : 0.8 * ((stops[i + 1] - stops[i - 1]) / 2),
   );
