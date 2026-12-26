@@ -292,6 +292,67 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 .drawing h2 { margin-bottom: .45em; }
 .drawing p + p { margin-top: 1em; }
 
+/* Copying text out of a picture. The end of it is the normal state; it plays once when it is seen. */
+.words { margin-top: var(--gap); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 100px); align-items: center; }
+.words h2 { margin-bottom: .45em; }
+.words p + p { margin-top: 1em; }
+.words figure { container-type: inline-size; }
+.words figcaption { margin-top: 14px; }
+.reading { position: relative; padding-bottom: 9cqw; }
+.reading .window { width: 92%; font-size: clamp(6.6px, 1.8cqw, 15px); }
+.page { position: relative; flex: 1; min-width: 0; background: var(--chrome-well); }
+.page canvas { width: 100%; aspect-ratio: 720 / 560; }
+.marked { position: absolute; inset: 27% 4.5% 5% 4.5%; border: .16em solid var(--blue); background: color-mix(in srgb, var(--blue) 26%, transparent); }
+.toast { position: absolute; left: 50%; bottom: 5em; translate: -50% 0; opacity: 0; padding: .6em 1.1em .45em; border-radius: 9em; background: #15181a; color: #fff; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.reading .sheet-window { position: absolute; right: 0; bottom: 0; width: 56%; --bar: 2em; }
+.sheet-window table { width: 100%; border-collapse: collapse; background: var(--chrome); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.sheet-window td { padding: .5em .7em .36em; border: 1px solid color-mix(in srgb, var(--chrome-ink) 16%, transparent); }
+.sheet-window td + td { text-align: right; }
+.sheet-window tr:first-child { color: var(--chrome-muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .reading:not(.seen) :is(.marked, .sheet-window) { visibility: hidden; }
+  .seen .marked { animation: mark 1.3s .3s cubic-bezier(.4, 0, .2, 1) backwards; }
+  .seen .toast { animation: toast 2s 1.8s ease-out; }
+  .seen .sheet-window { animation: arrive .5s 3.5s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .seen td span { display: inline-block; animation: arrive .3s ease-out backwards; }
+}
+@keyframes mark { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }
+@keyframes toast { 0% { opacity: 0; transform: translateY(.5em); } 14%, 84% { opacity: 1; transform: none; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(.8em); } }
+.seen tr:nth-child(1) span { animation-delay: 4.20s; }
+.seen tr:nth-child(2) span { animation-delay: 4.32s; }
+.seen tr:nth-child(3) span { animation-delay: 4.44s; }
+.seen tr:nth-child(4) span { animation-delay: 4.56s; }
+.seen tr:nth-child(5) span { animation-delay: 4.68s; }
+.seen tr:nth-child(6) span { animation-delay: 4.80s; }
+
+/* The stack of captures, to try. */
+.captures { margin-top: var(--gap); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(28px, 5vw, 90px); margin-top: 26px; }
+.two p { max-width: 36em; }
+.captures figure { container-type: inline-size; margin-top: 36px; }
+.captures figcaption { margin-top: 16px; }
+.captures figcaption span { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .captures figcaption span { display: inline; }
+  .captures label { cursor: grab; }
+}
+.sunny { height: 50cqw; background: var(--yellow); }
+.sunny::before { left: 44cqw; top: 14cqw; background: var(--blue); }
+.sunny .app { left: 5cqw; top: 4.5cqw; width: 59cqw; font-size: 1.12cqw; }
+.captures label { position: relative; flex: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.captures input { position: absolute; opacity: 0; }
+.captures label:has(:focus-visible) { outline: .25em solid var(--chrome-ink); outline-offset: .2em; border-radius: .6em; }
+.message { left: 67.5cqw; top: 13cqw; width: 28cqw; padding-bottom: 1.4cqw; background: var(--chrome); font-size: 1.35cqw; }
+.message p { padding: .8em 1em .55em; border-bottom: 1px solid color-mix(in srgb, var(--chrome-ink) 14%, transparent); line-height: 1.3; }
+.message p + p { border: 0; }
+.message p span { margin-right: .5em; color: var(--chrome-muted); }
+.slot { display: flex; flex-direction: column; justify-content: center; margin: .4em 1em 0; min-height: 15.4em; border: .15em dashed color-mix(in srgb, var(--chrome-ink) 30%, transparent); border-radius: .7em; padding: .7em; transition: background .2s; }
+.slot[data-over] { background: color-mix(in srgb, var(--yellow) 45%, transparent); }
+.slot canvas { width: 100%; aspect-ratio: 148 / 104; border-radius: .35em; }
+.slot span { margin-top: .6em; font-size: .74em; line-height: 1.2; color: var(--chrome-muted); overflow-wrap: anywhere; }
+.ghost { position: absolute; z-index: 2; border-radius: .5cqw; box-shadow: 0 .8cqw 2.4cqw rgb(10 20 30 / .4); pointer-events: none; }
+
 /* Where a page ends. */
 .cuts { margin-top: var(--gap); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: clamp(20px, 3vw, 48px); align-items: end; }
 .cuts h2 { font-size: clamp(2.5rem, 4vw, 3.9rem); margin-bottom: .45em; }
@@ -353,7 +414,7 @@ footer .links { display: flex; gap: 26px; margin-left: auto; }
 @media (max-width: 980px) {
   footer .fine p:nth-child(2) { order: 1; width: 100%; }
   .overlap > div, .cuts, .policy section { grid-template-columns: minmax(0, 1fr); }
-  .drawing { grid-template-columns: minmax(0, 1fr); }
+  .drawing, .words { grid-template-columns: minmax(0, 1fr); }
   .drawing > div { order: -1; }
   .cuts { row-gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cuts > div { grid-column: 1 / -1; }
@@ -405,7 +466,15 @@ footer .links { display: flex; gap: 26px; margin-left: auto; }
   .shown { --pw: 62; --ph: 61.8; --mw: 7; }
   /* In a narrow window, the app hides undo and redo first. */
   .actions-bar > svg:nth-child(-n + 2) { display: none; }
-  .drawing .stack { display: none; }
+  .drawing .stack, .words .stack { display: none; }
+  .reading .window { font-size: clamp(6.6px, 2cqw, 15px); }
+  .reading { padding-bottom: 20cqw; }
+  .reading .sheet-window { width: 74%; font-size: 2.9cqw; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .sunny { height: 126cqw; }
+  .sunny .app { left: 4cqw; top: 5cqw; width: 92cqw; font-size: 2.05cqw; }
+  .message.window { left: 41cqw; top: 57cqw; width: 54cqw; font-size: 2.9cqw; }
+  .slot { min-height: 14em; }
   [data-shows="window"] .picture canvas { width: 70%; }
   [data-shows="selection"] .picture canvas { width: 58%; }
 

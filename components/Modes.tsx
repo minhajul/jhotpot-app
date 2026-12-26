@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SELECTION, startDesk, type Mode } from '@/lib/desk';
 import { usePictures } from '@/lib/usePictures';
+import { useSeen } from '@/lib/useSeen';
 import { Keys } from './Keys';
 import { Card, Stack } from './Stack';
 import { Toolbar } from './Toolbar';
@@ -31,8 +32,8 @@ const MODES: { mode: Mode; name: string; keys: string; what: string }[] = [
 export function Modes() {
   const [mode, setMode] = useState<Mode>('page');
   const [desk, setDesk] = useState<ReturnType<typeof startDesk>>();
-  const [seen, setSeen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const seen = useSeen(root);
   const source = useRef<HTMLCanvasElement>(null);
   const area = useRef<HTMLDivElement>(null);
   const picture = useRef<HTMLDivElement>(null);
@@ -60,19 +61,6 @@ export function Modes() {
       setDesk(undefined);
     };
   });
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer.disconnect();
-        setSeen(true);
-      },
-      { threshold: 0.5 },
-    );
-    observer.observe(root.current!);
-    return () => observer.disconnect();
-  }, []);
 
   // `seen` plays it again when it is first scrolled into view.
   useEffect(() => {

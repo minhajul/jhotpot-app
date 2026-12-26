@@ -16,10 +16,10 @@ function drawMarks(c: CanvasRenderingContext2D, t: number) {
   c.lineWidth = 5;
   c.lineCap = c.lineJoin = 'round';
 
-  const box = turn(t, 0, 0.2);
+  const box = turn(t, 0, 0.16);
   if (box) c.strokeRect(62, 1270, 182 * box, 38 * box);
 
-  const arrow = turn(t, 0.22, 0.42);
+  const arrow = turn(t, 0.18, 0.34);
   const [x0, y0, x1, y1] = [402, 1196, 262, 1274];
   if (arrow) {
     const [x, y] = [x0 + (x1 - x0) * arrow, y0 + (y1 - y0) * arrow];
@@ -39,26 +39,30 @@ function drawMarks(c: CanvasRenderingContext2D, t: number) {
   const text = 'Two will do!';
   c.font = '700 30px "Anek", system-ui, sans-serif';
   c.textAlign = 'left';
-  c.fillText(text.slice(0, Math.round(text.length * clamp((t - 0.44) / 0.2))), 412, 1200);
+  c.fillText(text.slice(0, Math.round(text.length * clamp((t - 0.35) / 0.16))), 412, 1200);
 
-  const hide = turn(t, 0.72, 0.9);
+  const hide = turn(t, 0.56, 0.68);
   c.fillStyle = '#000';
   if (hide) c.fillRect(546, 1312, 140 * hide, 32);
 
-  // The box has just been drawn, so it is still selected.
-  c.globalAlpha = turn(t, 0.9, 1);
-  c.lineWidth = 2.5;
-  c.strokeStyle = '#0a66e8';
-  c.fillStyle = '#fff';
-  for (const x of [546, 686]) {
-    for (const y of [1312, 1344]) {
-      c.beginPath();
-      c.arc(x, y, 6, 0, 7);
-      c.fill();
-      c.stroke();
-    }
+  // Cropping, as the app shows it: the rest is dark, but still there.
+  const crop = turn(t, 0.78, 1);
+  if (!crop) return;
+  const all = [0, TOP, W, TOP + HEIGHT];
+  const [left, top, right, bottom] = [34, 1155, 700, 1350].map((to, i) => all[i] + (to - all[i]) * crop);
+  c.fillStyle = 'rgb(21 24 26 / .62)';
+  c.beginPath();
+  c.rect(0, TOP, W, HEIGHT);
+  c.rect(left, top, right - left, bottom - top);
+  c.fill('evenodd');
+  for (const [color, width] of [['#15181a', 8], ['#ffde3b', 4]] as const) {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.lineJoin = 'miter';
+    c.strokeRect(left, top, right - left, bottom - top);
   }
-  c.globalAlpha = 1;
+  c.fillStyle = '#ffde3b';
+  for (const x of [left, right - 14]) for (const y of [top, bottom - 14]) c.fillRect(x, y, 14, 14);
 }
 
 /** Shows a capture that is being drawn on, once, when it is first seen. */
@@ -78,7 +82,7 @@ export function startMarks(el: HTMLCanvasElement, { scale: S, tall }: Pictures) 
     let start: number | undefined;
     const tick = (now: number) => {
       start ??= now;
-      const t = clamp((now - start) / 4200);
+      const t = clamp((now - start) / 5000);
       draw(t);
       if (t < 1) request = requestAnimationFrame(tick);
     };

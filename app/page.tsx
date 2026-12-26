@@ -1,6 +1,8 @@
 import { About } from '@/components/About';
 import { Bench } from '@/components/Bench';
+import { Captures } from '@/components/Captures';
 import { CaptureScene } from '@/components/CaptureScene';
+import { CopyText } from '@/components/CopyText';
 import { Drawing } from '@/components/Drawing';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -21,6 +23,8 @@ export default function Home() {
         <Bench />
         <Modes />
         <Drawing />
+        <CopyText />
+        <Captures />
         <PdfCuts />
         <About />
       </main>
