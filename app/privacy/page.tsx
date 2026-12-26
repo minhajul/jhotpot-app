@@ -153,9 +153,10 @@ export default function Privacy() {
           <h2>Removing everything</h2>
           <div>
             <p>
-              Quit Jhotpot and move it to the Trash, or run <code>brew uninstall jhotpot</code> if
-              you installed it with Homebrew. Then run this in Terminal to remove its permissions
-              and settings:
+              Turn off <strong>Open at login</strong> in the settings if you use it, and quit
+              Jhotpot. Then move it to the Trash, or run <code>brew uninstall jhotpot</code> if you
+              installed it with Homebrew. To remove its permissions and settings too, run this in
+              Terminal:
             </p>
             <Commands name="Commands that remove permissions and settings">{REMOVE}</Commands>
             <p>The pictures you saved stay until you delete them.</p>
