@@ -373,7 +373,7 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 .overlap > .yellow { grid-row: 1; padding-left: clamp(16px, 1vw, 20px); }
 .green { grid-row: 2; }
 .blue { grid-row: 3; }
-.green h3 { margin: 1.5em 0 .45em; font-size: clamp(1.5rem, 2vw, 1.85rem); font-weight: 800; font-stretch: 75%; line-height: 1; }
+.overlap h3 { margin: 0 0 .45em; font-size: clamp(1.5rem, 2vw, 1.85rem); font-weight: 800; font-stretch: 75%; line-height: 1; }
 .green ol { margin: 0 0 1.4em; padding: 0; list-style: none; counter-reset: step; }
 .green ol li { position: relative; padding-left: 3.1rem; counter-increment: step; }
 .green ol li::before { content: counter(step); position: absolute; left: 0; font-size: 2.3rem; font-weight: 800; font-stretch: 75%; line-height: .9; }
@@ -385,7 +385,6 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 .anyway div { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1rem; padding: .6rem .7rem .5rem; border: 2px solid var(--on-color); border-radius: 9px; background: var(--yellow); font-size: 1rem; line-height: 1.2; }
 .anyway b { flex: none; padding: .5em .8em .36em; border-radius: 7px; background: #fff; }
 .way { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 20px; padding-top: clamp(24px, 3vw, 44px); border-top: 1.5px solid rgb(21 24 26 / .28); }
-.way h3 { margin-top: 0; }
 .way .code { margin: 0; }
 .way .code + p { margin-top: 1.2em; }
 .overlap h2 { margin-bottom: .45em; }

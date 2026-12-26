@@ -43,16 +43,18 @@ export function About() {
       <Install />
       <div className="blue">
         <div>
-          <h2>It’s new, so expect rough edges</h2>
+          <h2>Help me make it better</h2>
           <p className="big">
-            Joining is tested with generated images and with pages of about 15 well-known websites
-            in Chrome, but not yet with many other apps and browsers.
+            I built Jhotpot because I wanted whole pages in one screenshot. I’ve tested it on about
+            15 well-known websites in Chrome, but the web is bigger than that.
           </p>
           <p>
-            If a page comes out wrong, <a href={`${REPO}/issues`}>please report it</a>.
+            If a page comes out wrong, <a href={`${REPO}/issues`}>send me the link</a> on GitHub and
+            I’ll try to fix it. Everyone can read it there, so leave out private links.
           </p>
         </div>
         <div>
+          <h3>What it can’t do well yet</h3>
           <ul>
             {LIMITS.map((text) => (
               <li key={text}>{text}</li>
