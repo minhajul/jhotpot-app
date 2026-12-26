@@ -48,7 +48,9 @@ If you add your own domain, deploy once more so that link previews use it.
 
 - **Facts about the app** come from [its README](https://github.com/minhajul/jhotpot#readme). Change
   this page when they change, above all the install steps once there is a download.
-- **No trackers:** the footer promises this, so leave Vercel's Web Analytics and Speed Insights off.
+- **The privacy policy** at `/privacy` makes promises about the app, and the app links to it. Check them
+  against the app's code when it changes, and update the date.
+- **No trackers:** the footer and the privacy policy promise this, so leave Vercel's Web Analytics and Speed Insights off.
 - **Preview deployments** do not show the Vercel toolbar. The security headers in `next.config.ts`
   block it.
 - **Fonts** are cached for a year. Give a changed font file a new name.

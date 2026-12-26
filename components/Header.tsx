@@ -11,7 +11,7 @@ export function Header({ links = true }: { links?: boolean }) {
       <div className="top-end">
         {links && (
           <nav aria-label="Main">
-            <a className="wide" href="#how">
+            <a className="wide" href="/#how">
               How it works
             </a>
             <a href={REPO}>GitHub</a>

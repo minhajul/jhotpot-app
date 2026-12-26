@@ -52,7 +52,7 @@ export function About() {
           </p>
         </div>
         <div>
-          <Commands>{INSTALL}</Commands>
+          <Commands name="Install commands">{INSTALL}</Commands>
           <p>
             Then look for two overlapping squares in the menu bar; there’s no Dock icon. The first
             time, a window explains the permissions and shortcuts. To keep the app, move it to
