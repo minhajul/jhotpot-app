@@ -74,7 +74,7 @@ export function Captures() {
   return (
     <section className="captures wrap" aria-labelledby="captures-title">
       <h2 id="captures-title">Your captures, in one stack</h2>
-      <div className="two">
+      <div className="columns">
         <p>
           Choose <strong>Captures…</strong> in the menu to see what you saved, with the newest on
           top. Click a card, or go through them with the up and down arrow keys. You can draw on

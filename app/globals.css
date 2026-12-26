@@ -328,8 +328,8 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 
 /* The stack of captures, to try. */
 .captures { margin-top: var(--gap); }
-.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(28px, 5vw, 90px); margin-top: 26px; }
-.two p { max-width: 36em; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(28px, 5vw, 90px); margin-top: 26px; }
+.columns p { max-width: 36em; }
 .captures figure { container-type: inline-size; margin-top: 36px; }
 .captures figcaption { margin-top: 16px; }
 .captures figcaption span { display: none; }
@@ -470,7 +470,7 @@ footer .links { display: flex; gap: 26px; margin-left: auto; }
   .reading .window { font-size: clamp(6.6px, 2cqw, 15px); }
   .reading { padding-bottom: 20cqw; }
   .reading .sheet-window { width: 74%; font-size: 2.9cqw; }
-  .two { grid-template-columns: minmax(0, 1fr); }
+  .columns { grid-template-columns: minmax(0, 1fr); }
   .sunny { height: 126cqw; }
   .sunny .app { left: 4cqw; top: 5cqw; width: 92cqw; font-size: 2.05cqw; }
   .message.window { left: 41cqw; top: 57cqw; width: 54cqw; font-size: 2.9cqw; }
