@@ -151,7 +151,7 @@ export function startBench(
     if (!match) {
       say({
         strong: 'No reliable match',
-        text: 'The page moved so far that the pictures share nothing. Jhotpot scrolls back a little and tries once more. If that fails too, it stops, says so, and keeps what it has.',
+        text: 'The page moved so far that the pictures share nothing. Jhotpot scrolls back for a larger overlap, twice if needed. If that fails too, it stops, says so, and keeps what it has.',
       });
       return;
     }

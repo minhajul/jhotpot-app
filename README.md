@@ -6,7 +6,7 @@ captures a whole scrolling page in one screenshot.
 ![The top of the page: "The whole page, in one screenshot."](public/og.png)
 
 The page shows how the app works by doing it. As you scroll, overlapping pictures of a made-up recipe
-site are joined into one tall image. The browser really compares them row by row, with a small
+site are joined into one tall image. The browser really compares them, with a simpler
 TypeScript version of the app's own code.
 
 It is built with Next.js, has a light and a dark theme, and loads nothing from other sites.

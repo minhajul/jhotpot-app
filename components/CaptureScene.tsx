@@ -11,15 +11,15 @@ const CAPTIONS = [
   },
   {
     title: 'It checks how far it got',
-    text: 'Pages don’t always scroll as far as they’re asked to. So each new picture is compared with the last one, row by row, to find the real distance. Green is where they were joined.',
+    text: 'Pages don’t always scroll as far as they’re asked to. So each new picture is compared with the last one. Thousands of small pieces have to agree on how far they moved. Green is where the two were joined.',
   },
   {
     title: 'Sticky bars show up once',
-    text: 'The cut goes inside the rows that match. A menu or cookie bar that stays put never matches there, so it isn’t repeated down the page.',
+    text: 'The cut goes where nothing stays put or moves by itself. A menu or cookie bar stays put while the rest scrolls, so it isn’t repeated down the page.',
   },
   {
     title: 'Seven pictures, one image',
-    text: 'The recipe site is made up, but the joining is real. Your browser compared these pictures row by row when you opened this page.',
+    text: 'The recipe site is made up, but the joining is real. Your browser compared these pictures when you opened this page, in a simpler way than the app does.',
   },
 ];
 

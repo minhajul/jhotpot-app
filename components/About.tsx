@@ -2,7 +2,7 @@ import { REPO } from '@/lib/site';
 import { Commands } from './Commands';
 
 const FACTS = [
-  ['Size', 'About 0.6 MB'],
+  ['Size', 'About 0.8 MB'],
   ['CPU when idle', 'Practically none'],
   ['Network', 'Never used. No analytics, no auto-update'],
   ['Made with', 'Rust and Apple’s own frameworks. No web view'],
@@ -13,9 +13,11 @@ const FACTS = [
 ];
 
 const LIMITS = [
-  'Pages that never hold still, with video or animation, can end early. The preview tells you when that happens.',
-  'A sidebar that stays in place while the page scrolls gets repeated or cut.',
+  'Pages that change size or shape while you scroll, as some product pages do, can end early. The preview tells you.',
+  'What moves by itself, such as a video, may not fit exactly where two pictures were joined.',
+  'A sidebar that stays in place while the page scrolls is repeated or cut.',
   'In long blank or repeating parts the height is an estimate. In rare cases, identical rows can be joined at the wrong one without a warning.',
+  'The scrollbar is removed from the picture, but not always. It can stay if it lies on something colourful, or if your Mac always shows scrollbars.',
   'It only scrolls vertically, and stops at 40,000 pixels.',
 ];
 
@@ -55,7 +57,7 @@ export function About() {
           <Commands name="Install commands">{INSTALL}</Commands>
           <p>
             Then look for two overlapping squares in the menu bar; there’s no Dock icon. The first
-            time, a window explains the permissions and shortcuts. To keep the app, move it to
+            time, the settings open to help you with the permissions. To keep the app, move it to
             Applications.
           </p>
         </div>
@@ -64,8 +66,8 @@ export function About() {
         <div>
           <h2>It’s new, so expect rough edges</h2>
           <p className="big">
-            The joining is well tested with generated images. The app hasn’t been tried with many
-            real apps and websites yet.
+            Joining is tested with generated images and with pages of about 15 well-known websites
+            in Chrome, but not yet with many other apps and browsers.
           </p>
           <p>
             If a page comes out wrong, <a href={`${REPO}/issues`}>please report it</a>.

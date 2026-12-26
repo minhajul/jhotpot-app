@@ -1,5 +1,6 @@
 // A small JavaScript version of the comparison in Jhotpot's src/stitch.rs.
-// It leaves out what this page does not need: sidebars and blank or repeating pages.
+// It leaves out what this page does not need: sidebars, blank or repeating pages, and the second
+// comparison, in which small pieces of the picture vote on the distance.
 
 const BANDS = 24;
 const FIX = 16;
