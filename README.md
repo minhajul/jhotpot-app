@@ -37,6 +37,10 @@ npm test
 
 This checks the code that joins the pictures and the code that moves them. It needs Node.js 22.18 or later.
 
+GitHub runs the tests, the build and the type check on every pull request and every push to `main`.
+A push is published even if they fail, unless you make the `check` job required for `main` and use pull
+requests.
+
 ## Deploy
 
 Import the repository at [vercel.com/new](https://vercel.com/new). There is nothing to set up, and
