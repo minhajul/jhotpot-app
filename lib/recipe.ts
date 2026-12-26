@@ -1,58 +1,11 @@
 // The long web page that the illustrations capture. It is drawn here, for this site only.
 
+import { INK, SOFT, box, dot, lines, random, text, type Context } from './draw';
+
 export const PAGE = { width: 720, height: 2700, view: 600, header: 58, footer: 54 };
 
-type Context = CanvasRenderingContext2D;
-
-const FONT = '"Anek", system-ui, sans-serif';
-const INK = '#23201c';
-const SOFT = '#6d665d';
 const CHILI = '#c8331f';
 const LEAF = '#2f6b43';
-
-const text = (
-  c: Context,
-  s: string,
-  x: number,
-  y: number,
-  size: number,
-  weight = 400,
-  color = INK,
-  align: CanvasTextAlign = 'left',
-) => {
-  c.font = `${weight} ${size}px ${FONT}`;
-  c.fillStyle = color;
-  c.textAlign = align;
-  c.fillText(s, x, y);
-};
-const lines = (
-  c: Context,
-  list: string[],
-  x: number,
-  y: number,
-  size: number,
-  leading: number,
-  weight?: number,
-  color?: string,
-) =>
-  list.forEach((s, i) => text(c, s, x, y + i * leading, size, weight, color));
-const box = (c: Context, x: number, y: number, w: number, h: number, color: string, r = 0) => {
-  c.fillStyle = color;
-  c.beginPath();
-  c.roundRect(x, y, w, h, r);
-  c.fill();
-};
-const dot = (c: Context, x: number, y: number, r: number, color: string, ry = r, turn = 0) => {
-  c.fillStyle = color;
-  c.beginPath();
-  c.ellipse(x, y, r, ry, turn, 0, Math.PI * 2);
-  c.fill();
-};
-// The same "random" numbers every time, so that every picture of the page agrees.
-const random = (seed: number) => () => {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-};
 
 function bowl(c: Context, x: number, y: number, r: number) {
   dot(c, x + 8, y + 12, r + 4, 'rgba(60,20,0,.22)');

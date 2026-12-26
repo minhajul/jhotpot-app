@@ -1,3 +1,4 @@
+import { CARD } from './captures';
 import { isCalm } from './motion';
 import type { Pictures } from './pictures';
 import { PAGE } from './recipe';
@@ -25,11 +26,13 @@ type Elements = {
   result: HTMLCanvasElement;
   map: HTMLCanvasElement;
   size: HTMLElement;
+  /** The card of the new capture, on top of the stack. */
+  card: HTMLCanvasElement;
 };
 
 /** Fills the desktop illustration. Returns `show`, which fades over to another kind of capture. */
 export function startDesk(
-  { source, area, picture, result, map, size }: Elements,
+  { source, area, picture, result, map, size, card }: Elements,
   { scale: S, view, tall }: Pictures,
 ) {
   const whole = tall();
@@ -85,11 +88,25 @@ export function startDesk(
     c.drawImage(whole, 0, 0, W * small, (whole.height / S) * small),
   );
 
+  /** The full width of what was captured, from its top. */
+  const paintCard = (mode: Mode) => {
+    const from = mode === 'page' ? whole : result;
+    card.width = 300;
+    card.height = Math.round(300 / CARD);
+    const height = (300 * from.height) / from.width;
+    const c = card.getContext('2d')!;
+    c.fillStyle = css.getPropertyValue('--chrome-well');
+    c.fillRect(0, 0, card.width, card.height);
+    c.drawImage(from, 0, 0, 300, height);
+  };
+
   let turn = 0;
   let shown: Mode | undefined;
   // The title bar of the captured window has the colours of the theme.
   const stopTheme = onThemeChange(() => {
-    if (shown === 'window') results.window();
+    if (shown !== 'window') return;
+    results.window();
+    paintCard('window');
   });
 
   return {
@@ -107,6 +124,7 @@ export function startDesk(
       area.classList.remove('pan');
       area.dataset.shows = mode;
       size.textContent = results[mode]();
+      paintCard(mode);
       shown = mode;
       picture.getAnimations().forEach((a) => a.cancel());
       if (isCalm()) return;

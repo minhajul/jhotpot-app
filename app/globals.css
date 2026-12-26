@@ -241,9 +241,9 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 [data-mode="page"] .pick { inset: 2.5cqw 0 0; }
 [data-mode="window"] .pick { inset: -.45cqw; border-radius: 1.4cqw; }
 [data-mode="selection"] .pick { inset: 6.2cqw 2.2cqw 12.36cqw 21cqw; }
-.preview { left: 49.5cqw; top: 6cqw; width: 46.5cqw; height: 46cqw; display: flex; flex-direction: column; }
+.preview { left: 47.5cqw; top: 6cqw; width: 49.5cqw; height: 46cqw; display: flex; flex-direction: column; }
 /* Width and height of the picture and width of the map, in cqw. */
-.shown { --pw: 41; --ph: 41.6; --mw: 3.9; position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--chrome-well); }
+.shown { --pw: 34.3; --ph: 42; --mw: 3.7; position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--chrome-well); }
 .picture { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
 .picture canvas { width: 80%; }
 [data-shows="selection"] .picture canvas { width: 62%; }
@@ -260,26 +260,34 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 .pan .map i { --to: calc((var(--mw) * 3.75 - var(--mw) * var(--ph) / var(--pw)) * 1cqw); }
 @keyframes pan { to { transform: translateY(var(--to)); } }
 
-.toolbar { flex: none; display: flex; align-items: center; gap: .9em; height: 4em; padding-inline: 1.1em; background: var(--bar-fill); line-height: 1.15; white-space: nowrap; }
+.inside { flex: 1; min-height: 0; display: flex; }
+.stack { position: relative; flex: none; width: 10em; overflow: hidden; background: var(--chrome); }
+.stack > div { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .8em; padding: .85em; }
+.card { position: relative; flex: none; border-radius: .6em; box-shadow: 0 0 0 .1em rgb(0 0 0 / .18); overflow: hidden; }
+.card canvas { width: 100%; aspect-ratio: 148 / 104; }
+.card span { position: absolute; left: 50%; bottom: .75em; translate: -50% 0; padding: .4em .75em .26em; border-radius: 9em; background: rgb(21 24 26 / .92); color: #fff; font-size: .74em; font-weight: 600; line-height: 1.1; white-space: nowrap; }
+.card[data-on]::after { content: ""; position: absolute; inset: 0; border: .24em solid var(--yellow); border-radius: inherit; }
+
+.toolbar { flex: none; display: flex; align-items: center; gap: .8em; height: 4em; padding-inline: 1.1em; background: var(--bar-fill); line-height: 1.15; white-space: nowrap; }
 .toolbar > i { width: .85em; height: .85em; margin-right: 2.6em; border-radius: 50%; background: var(--bar-dots); box-shadow: 1.4em 0 var(--bar-dots), 2.8em 0 var(--bar-dots); }
 .title strong, .title span { display: block; }
 .title span { min-height: 1.15em; font-size: .82em; color: var(--chrome-muted); }
 .toolbar svg { display: block; width: 1.35em; height: 1.35em; }
 .tools { display: flex; margin-inline: auto; padding: .16em; border-radius: .55em; background: color-mix(in srgb, var(--chrome-ink) 9%, transparent); }
-.tools b { display: grid; place-items: center; width: 2.15em; height: 1.95em; border-radius: .45em; font-weight: 600; }
+.tools b { display: grid; place-items: center; width: 1.98em; height: 1.95em; border-radius: .45em; font-weight: 600; }
 .tools b span { padding-top: .12em; }
 .tools [data-on] { background: var(--chrome); }
-.actions-bar { display: flex; align-items: center; gap: .8em; }
+.actions-bar { display: flex; align-items: center; gap: .7em; }
 .actions-bar span { display: flex; align-items: center; }
 .actions-bar span svg + svg { width: .85em; height: .85em; }
 .actions-bar em { padding: .5em .85em .36em; border-radius: .5em; background: #0a66e8; color: #fff; font-style: normal; font-weight: 600; }
-.preview .toolbar { font-size: 1.05cqw; }
+.preview { font-size: 1cqw; }
 
 /* Drawing on a capture. */
 .drawing { margin-top: var(--gap); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 100px); align-items: center; }
 .drawing figure { container-type: inline-size; }
-.drawing canvas { width: 100%; aspect-ratio: 720 / 323; }
-.drawing .toolbar { font-size: clamp(8px, 1.9cqw, 15px); }
+.drawing .window { font-size: clamp(7.4px, 1.92cqw, 15px); }
+.marks { flex: 1; min-width: 0; aspect-ratio: 720 / 323; }
 .drawing figcaption { margin-top: 14px; }
 .drawing h2 { margin-bottom: .45em; }
 .drawing p + p { margin-top: 1em; }
@@ -393,9 +401,11 @@ footer .links { display: flex; gap: 26px; margin-left: auto; }
   .pick span { font-size: 2.6cqw; top: auto; bottom: calc(100% + 1.4cqw); }
   [data-mode="page"] .pick { inset: 4.4cqw 0 0; }
   [data-mode="selection"] .pick { inset: 9.8cqw 3.2cqw 18.7cqw 31.6cqw; }
-  .preview.window { left: 6cqw; top: 52cqw; width: 89cqw; height: 70cqw; }
-  .preview .toolbar { font-size: 2cqw; }
-  .shown { --pw: 77; --ph: 62; --mw: 8; }
+  .preview.window { left: 4cqw; top: 52cqw; width: 92cqw; height: 70cqw; font-size: 2.05cqw; }
+  .shown { --pw: 62; --ph: 61.8; --mw: 7; }
+  /* In a narrow window, the app hides undo and redo first. */
+  .actions-bar > svg:nth-child(-n + 2) { display: none; }
+  .drawing .stack { display: none; }
   [data-shows="window"] .picture canvas { width: 70%; }
   [data-shows="selection"] .picture canvas { width: 58%; }
 

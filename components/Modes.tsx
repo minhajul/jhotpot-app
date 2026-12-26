@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SELECTION, startDesk, type Mode } from '@/lib/desk';
 import { usePictures } from '@/lib/usePictures';
 import { Keys } from './Keys';
+import { Card, Stack } from './Stack';
 import { Toolbar } from './Toolbar';
 
 const MODES: { mode: Mode; name: string; keys: string; what: string }[] = [
@@ -38,6 +39,7 @@ export function Modes() {
   const result = useRef<HTMLCanvasElement>(null);
   const map = useRef<HTMLCanvasElement>(null);
   const size = useRef<HTMLSpanElement>(null);
+  const card = useRef<HTMLCanvasElement>(null);
 
   usePictures((pictures) => {
     const started = startDesk(
@@ -48,6 +50,7 @@ export function Modes() {
         result: result.current!,
         map: map.current!,
         size: size.current!,
+        card: card.current!,
       },
       pictures,
     );
@@ -125,24 +128,35 @@ export function Modes() {
           </div>
           <div className="window preview">
             <Toolbar sizeRef={size} />
-            <div className="shown" ref={area}>
-              <div className="picture" ref={picture}>
-                <canvas ref={result} />
-              </div>
-              {/* The whole page at a glance, next to long captures. */}
-              <div className="map">
-                <div>
-                  <canvas ref={map} />
-                  <i />
+            <div className="inside">
+              <Stack
+                first={
+                  <Card when="Not saved" on>
+                    <canvas ref={card} />
+                  </Card>
+                }
+                captures={['bus', 'umbrella', 'rain', 'teacup']}
+              />
+              <div className="shown" ref={area}>
+                <div className="picture" ref={picture}>
+                  <canvas ref={result} />
+                </div>
+                {/* The whole page at a glance, next to long captures. */}
+                <div className="map">
+                  <div>
+                    <canvas ref={map} />
+                    <i />
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
         <figcaption>
-          A capture opens in a preview, where <Keys>Cmd C</Keys> copies it and <Keys>Cmd S</Keys>{' '}
-          saves a full-resolution PNG. In Settings you can have it copied or saved to a folder
-          straight away instead. This is an illustration, not a screenshot of the app.
+          You can change these shortcuts in Settings, or turn them off. A capture opens on top of
+          your other ones, where <Keys>Cmd C</Keys> copies it and <Keys>Cmd S</Keys> saves a
+          full-resolution PNG. Or have it copied or saved to a folder straight away. This is an
+          illustration, not a screenshot of the app.
         </figcaption>
       </figure>
     </section>

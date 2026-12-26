@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { startMarks } from '@/lib/marks';
 import { usePictures } from '@/lib/usePictures';
+import { Stack } from './Stack';
 import { Toolbar } from './Toolbar';
 
 export function Drawing() {
@@ -18,7 +19,10 @@ export function Drawing() {
           aria-label="Illustration: a red rectangle, an arrow and the words “Two will do!” point out the chilies in the recipe, and a black box covers the amount of ghee."
         >
           <Toolbar size="720 × 2,700 px" tool="hide" />
-          <canvas ref={canvas} />
+          <div className="inside" aria-hidden="true">
+            <Stack captures={['recipe', 'bus', 'umbrella', 'rain']} />
+            <canvas className="marks" ref={canvas} />
+          </div>
         </div>
         <figcaption>An illustration, not a screenshot of the app.</figcaption>
       </figure>
