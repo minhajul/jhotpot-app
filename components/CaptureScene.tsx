@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { startScene } from '@/lib/scene';
 import { usePictures } from '@/lib/usePictures';
 
@@ -23,7 +23,11 @@ const CAPTIONS = [
   },
 ];
 
-/** `lib/scene.ts` moves everything in here. React only renders it once. */
+/** Instead of the last text, if the browser did not let us read the pictures. */
+const NOT_COMPARED =
+  'The recipe site is made up. Your browser keeps this page from reading pictures, so these were joined at distances worked out before. The app compares the real ones.';
+
+/** `lib/scene.ts` moves everything in here. React only changes the last text. */
 export function CaptureScene() {
   const scene = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -32,9 +36,11 @@ export function CaptureScene() {
   const progress = useRef<HTMLSpanElement>(null);
   const pile = useRef<HTMLDivElement>(null);
   const flight = useRef<HTMLDivElement>(null);
+  const [compared, setCompared] = useState(true);
 
-  usePictures((pictures) =>
-    startScene(
+  usePictures((pictures) => {
+    setCompared(pictures.compared);
+    return startScene(
       {
         scene: scene.current!,
         stage: stage.current!,
@@ -45,17 +51,17 @@ export function CaptureScene() {
         flight: flight.current!,
       },
       pictures,
-    ),
-  );
+    );
+  });
 
   return (
     <section className="scene" id="how" aria-label="How it captures an entire page" ref={scene}>
       <div className="stage wrap" ref={stage}>
         <div className="captions" ref={captions}>
-          {CAPTIONS.map(({ title, text }) => (
+          {CAPTIONS.map(({ title, text }, i) => (
             <div key={title}>
               <h2>{title}</h2>
-              <p>{text}</p>
+              <p>{compared || i < CAPTIONS.length - 1 ? text : NOT_COMPARED}</p>
             </div>
           ))}
         </div>

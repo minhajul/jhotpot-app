@@ -35,7 +35,7 @@ npm start
 npm test
 ```
 
-This checks the code that joins the pictures. It needs Node.js 22.18 or later.
+This checks the code that joins the pictures and the code that moves them. It needs Node.js 22.18 or later.
 
 ## Deploy
 
