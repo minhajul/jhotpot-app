@@ -67,6 +67,7 @@ const MOVES = [417, 344, 339, 341, 342, 317];
 /** Where the comparison finds the seams, for browsers that do not let us read the pictures. */
 const SEAMS = [99, 130, 129, 131, 131, 143];
 
+/** Reads and compares the pictures, in short tasks so that the page stays responsive. */
 async function capture() {
   let y = 0;
   let last = readView(0);
@@ -74,6 +75,7 @@ async function capture() {
   for (const move of MOVES) {
     await nextTask();
     const now = readView(y + move);
+    await nextTask();
     const match = align(last, now, shots.length > 1 ? STEP : FIRST);
     if (!match) break; // Same rule as the app: keep what fits, never guess.
     y += match.offset;
