@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { About } from '@/components/About';
+import { AppData } from '@/components/AppData';
 import { Bench } from '@/components/Bench';
 import { Captures } from '@/components/Captures';
 import { CaptureScene } from '@/components/CaptureScene';
@@ -32,6 +33,7 @@ export default function Home() {
         <About />
       </main>
       <Footer />
+      <AppData />
     </>
   );
 }
