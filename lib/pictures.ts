@@ -115,6 +115,7 @@ async function build(): Promise<Pictures> {
   };
 
   const { shots, compared } = await captureOrKnown();
+  tellCompared(compared);
   let tall: HTMLCanvasElement | undefined;
   return {
     scale,
@@ -138,5 +139,10 @@ async function build(): Promise<Pictures> {
   };
 }
 
+let tellCompared: (compared: boolean) => void;
+/** Whether the browser let us read the pictures. Waits until something needs them, but does not ask for them. */
+export const wereCompared = new Promise<boolean>((done) => (tellCompared = done));
+
 let pictures: Promise<Pictures> | undefined;
+/** Makes the pictures when they are first needed. */
 export const loadPictures = () => (pictures ??= build());

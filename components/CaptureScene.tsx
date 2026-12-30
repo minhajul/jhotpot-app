@@ -40,7 +40,7 @@ export function CaptureScene() {
 
   useEffect(() => sizeScene(scene.current!), []);
 
-  usePictures((pictures) => {
+  usePictures(scene, (pictures) => {
     setCompared(pictures.compared);
     return startScene(
       {

@@ -8,7 +8,7 @@ export function PdfCuts() {
   const plain = useRef<HTMLDivElement>(null);
   const clean = useRef<HTMLDivElement>(null);
 
-  usePictures((pictures) => {
+  usePictures(plain, (pictures) => {
     const cuts = drawCuts(pictures);
     plain.current!.replaceChildren(...cuts.plain);
     clean.current!.replaceChildren(...cuts.clean);

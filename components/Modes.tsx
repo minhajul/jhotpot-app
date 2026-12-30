@@ -42,7 +42,7 @@ export function Modes() {
   const size = useRef<HTMLSpanElement>(null);
   const card = useRef<HTMLCanvasElement>(null);
 
-  usePictures((pictures) => {
+  usePictures(root, (pictures) => {
     const started = startDesk(
       {
         source: source.current!,

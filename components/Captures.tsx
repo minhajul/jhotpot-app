@@ -31,21 +31,23 @@ export function Captures() {
   const [selected, setSelected] = useState<Capture>('umbrella');
   const [attached, setAttached] = useState<Capture>();
   const [over, setOver] = useState(false);
+  const [drawn, setDrawn] = useState(0); // How many cards have their picture.
   const desk = useRef<HTMLDivElement>(null);
   const cards = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
   const seen = useSeen(desk, 0.6);
 
-  // Shows once how a card is dragged out.
+  // Shows once how a card is dragged out. A card without its picture would fly blank.
+  const ready = seen && drawn >= ORDER.length;
   useEffect(() => {
-    if (!seen) return;
+    if (!ready) return;
     const from = cards.current!.querySelector('[data-on] canvas');
     if (isCalm() || !from) return setAttached('umbrella');
     const flight = fly(from, desk.current!, slot.current!, () =>
       setAttached((now) => now ?? 'umbrella'),
     );
     return () => flight.cancel();
-  }, [seen]);
+  }, [ready]);
 
   /** Dragging with a mouse. On touch screens it would get in the way of scrolling. */
   const drag = (e: PointerEvent<HTMLElement>, capture: Capture) => {
@@ -116,7 +118,10 @@ export function Captures() {
                       />
                       <span className="hidden">{CAPTURES[capture].name}</span>
                       <Card when={CAPTURES[capture].when} on={selected === capture}>
-                        <CapturePicture capture={capture} />
+                        <CapturePicture
+                          capture={capture}
+                          onDrawn={() => setDrawn((n) => n + 1)}
+                        />
                       </Card>
                     </label>
                   ))}

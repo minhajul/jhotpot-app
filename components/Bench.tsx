@@ -1,10 +1,12 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { startBench, type Readout } from '@/lib/bench';
+import { wereCompared } from '@/lib/pictures';
 import { usePictures } from '@/lib/usePictures';
 
 export function Bench() {
+  const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const slider = useRef<HTMLInputElement>(null);
   const bench = useRef<ReturnType<typeof startBench>>(null);
@@ -12,9 +14,14 @@ export function Bench() {
   const [blocked, setBlocked] = useState(false);
   const [tooFar, setTooFar] = useState(false);
 
-  usePictures((pictures) => {
-    // It would find that nothing matches, so leave it out.
-    if (!pictures.compared) return setBlocked(true);
+  // If the pictures cannot be read, it would find that nothing matches, so leave it out. That moves
+  // everything below, so do it as soon as it is known, and not when the visitor is almost here.
+  useEffect(() => {
+    wereCompared.then((compared) => setBlocked(!compared));
+  }, []);
+
+  usePictures(section, (pictures) => {
+    if (!pictures.compared) return;
     const started = startBench(canvas.current!, slider.current!, setReadout, pictures);
     bench.current = started;
     return () => {
@@ -24,7 +31,12 @@ export function Bench() {
   });
 
   return (
-    <section className="wrap bench-wrap" aria-labelledby="try-title" hidden={blocked}>
+    <section
+      className="wrap bench-wrap"
+      aria-labelledby="try-title"
+      hidden={blocked}
+      ref={section}
+    >
       <div className="bench">
         <div className="try-text">
           <h2 id="try-title">Line one up yourself</h2>
