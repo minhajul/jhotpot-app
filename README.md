@@ -46,7 +46,7 @@ requests.
 Import the repository at [vercel.com/new](https://vercel.com/new). There is nothing to set up, and
 after that every push to `main` is published.
 
-If you add your own domain, deploy once more so that link previews use it.
+If you add your own domain, deploy once more so that link previews and search engines use it.
 
 ## Good to know
 
@@ -54,7 +54,9 @@ If you add your own domain, deploy once more so that link previews use it.
   this page when they change. The install steps are in both, so keep those the same.
 - **The download button** always gets the newest release of the app from GitHub.
 - **The privacy policy** at `/privacy` makes promises about the app, and the app links to it. Check them
-  against the app's code when it changes, and update the date.
+  against the app's code when it changes, and update the date (`PRIVACY_UPDATED` in `lib/site.ts`).
+- **Search engines** find the pages through `app/sitemap.ts`. If you add a page, add it there too, and
+  give the page its own `canonical` address.
 - **No trackers:** the footer and the privacy policy promise this, so leave Vercel's Web Analytics and Speed Insights off.
 - **Preview deployments** do not show the Vercel toolbar. The security headers in `next.config.ts`
   block it.
