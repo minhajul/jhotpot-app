@@ -11,6 +11,7 @@ const description = 'Jhotpot collects nothing and sends nothing. What you captur
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: '/privacy' },
   openGraph: {
     title,
     description,

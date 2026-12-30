@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { ADDRESS } from '@/lib/address';
 import { GROUND, THEME_SCRIPT } from '@/lib/theme';
 import './globals.css';
 
@@ -7,6 +8,9 @@ const description =
   'A small macOS menu bar app that scrolls a page for you and joins it into one tall screenshot. Native, open source, and it never uses the network.';
 
 export const metadata: Metadata = {
+  // Makes full addresses of the paths here and in the pages. A canonical address goes in each page,
+  // because the 404 page would get one from here too.
+  metadataBase: new URL(ADDRESS),
   title: 'Jhotpot: Screenshots of whole pages, for macOS',
   description,
   icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' } },
@@ -14,7 +18,6 @@ export const metadata: Metadata = {
     title: 'Jhotpot: The whole page, in one screenshot',
     description: 'A small, native, open-source macOS menu bar app.',
     type: 'website',
-    // Next.js turns this into a full address with the production domain of the Vercel project.
     images: [{ url: '/og.png', width: 1200, height: 630 }],
   },
   twitter: { card: 'summary_large_image' },
