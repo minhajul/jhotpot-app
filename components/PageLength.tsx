@@ -1,14 +1,12 @@
 'use client';
 
-import { useState } from 'react';
-import { usePictures } from '@/lib/usePictures';
+import { useEffect, useState } from 'react';
 
 /** How tall this page is, and how many screenshots that would take. */
 export function PageLength() {
   const [size, setSize] = useState<{ height: string; shots: number }>();
 
-  // Waits for the pictures, because they change the height of the page.
-  usePictures(() => {
+  useEffect(() => {
     const measure = () => {
       const height = document.documentElement.scrollHeight;
       const shots = 1 + Math.ceil((height - innerHeight) / (innerHeight * 0.7));
@@ -21,7 +19,7 @@ export function PageLength() {
       sizes.disconnect();
       removeEventListener('resize', measure);
     };
-  });
+  }, []);
 
   return (
     <p className="length" hidden={!size}>

@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { startScene } from '@/lib/scene';
+import { useEffect, useRef, useState } from 'react';
+import { sizeScene, startScene } from '@/lib/scene';
 import { usePictures } from '@/lib/usePictures';
 
 const CAPTIONS = [
@@ -27,7 +27,7 @@ const CAPTIONS = [
 const NOT_COMPARED =
   'The recipe site is made up. Your browser keeps this page from reading pictures, so these were joined at distances worked out before. The app compares the real ones.';
 
-/** `lib/scene.ts` moves everything in here. React only changes the last text. */
+/** `lib/scene.ts` moves everything in here, and changes which text is `on`. React only changes the last text. */
 export function CaptureScene() {
   const scene = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -37,6 +37,8 @@ export function CaptureScene() {
   const pile = useRef<HTMLDivElement>(null);
   const flight = useRef<HTMLDivElement>(null);
   const [compared, setCompared] = useState(true);
+
+  useEffect(() => sizeScene(scene.current!), []);
 
   usePictures((pictures) => {
     setCompared(pictures.compared);
@@ -59,7 +61,7 @@ export function CaptureScene() {
       <div className="stage wrap" ref={stage}>
         <div className="captions" ref={captions}>
           {CAPTIONS.map(({ title, text }, i) => (
-            <div key={title}>
+            <div key={title} className={i ? undefined : 'on'}>
               <h2>{title}</h2>
               <p>{compared || i < CAPTIONS.length - 1 ? text : NOT_COMPARED}</p>
             </div>

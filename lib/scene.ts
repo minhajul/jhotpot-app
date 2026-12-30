@@ -25,6 +25,8 @@ const add = (parent: Element, className: string, child?: Element) => {
   return el;
 };
 
+/** When the scene moves. The height that is reserved in globals.css has the same conditions. */
+const MOVES = '(prefers-reduced-motion: no-preference) and (min-height: 540px)';
 const SHADE = 160; // Room for the shadow around a picture, as in the .shade style.
 
 /**
@@ -39,6 +41,18 @@ const makeShade = () =>
     c.shadowOffsetY = 30 * 0.25;
     c.fillRect(SHADE, SHADE, W, V);
   });
+
+/**
+ * Makes the scene tall enough to scroll through, or leaves it a still picture. The rest of the page
+ * moves with it, so this does not wait for the pictures.
+ */
+export function sizeScene(scene: HTMLElement) {
+  const motion = matchMedia(MOVES);
+  const setMode = () => scene.classList.toggle('live', motion.matches);
+  setMode();
+  motion.addEventListener('change', setMode);
+  return () => motion.removeEventListener('change', setMode);
+}
 
 /** The pinned scene: a window that scrolls, and the pictures that fly off it and join. */
 export function startScene(
@@ -75,9 +89,7 @@ export function startScene(
     return el;
   });
 
-  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 540px)');
-  const setMode = () => scene.classList.toggle('live', motion.matches);
-  setMode();
+  const motion = matchMedia(MOVES);
 
   // One picture takes one unit of time. It leaves the window at TAKE and lands at LAND. The rest is
   // for looking at the result.
@@ -205,7 +217,6 @@ export function startScene(
     scrollY > at.top - innerHeight * 1.2 && scrollY < at.top + at.height + 200;
   const { update, stop } = follow({ target, render, near });
   const relayout = () => {
-    setMode();
     at = measure();
     update();
   };
