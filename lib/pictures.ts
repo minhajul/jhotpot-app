@@ -69,6 +69,7 @@ const SEAMS = [99, 130, 129, 131, 131, 143];
 
 /** Reads and compares the pictures, in short tasks so that the page stays responsive. */
 async function capture() {
+  await nextTask(); // Drawing the page itself was a task.
   let y = 0;
   let last = readView(0);
   const shots: Shot[] = [{ y: 0, seam: 0, moved: 0 }];

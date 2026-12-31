@@ -23,8 +23,9 @@ export function startBench(
   const c = el.getContext('2d')!;
   const css = getComputedStyle(el);
   const old = readView(Y);
-  const near = { picture: view(NEAR), sig: readView(NEAR) };
-  const far = { picture: view(FAR), sig: readView(FAR) };
+  const at = (y: number) => ({ picture: view(y), sig: readView(y) });
+  const near = at(NEAR);
+  let far: typeof near | undefined; // Only made if someone asks for it.
   const oldPicture = view(Y);
   const most = Number(slider.max);
 
@@ -36,11 +37,11 @@ export function startBench(
   let run = 0;
 
   function draw() {
-    const width = el.clientWidth;
+    // The styles decide the size: the rows, and beside them the room that is left for the bars.
+    const { width, height } = el.getBoundingClientRect();
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    const meter = Math.max(44, width * 0.13);
-    const k = (width - meter - 10) / W;
-    const height = (V + most) * k;
+    const k = height / (V + most);
+    const meter = width - W * k - 10;
     if (el.width !== Math.round(width * dpr) || el.height !== Math.round(height * dpr)) {
       el.width = Math.round(width * dpr);
       el.height = Math.round(height * dpr);
@@ -199,7 +200,7 @@ export function startBench(
     },
     /** Chooses the second picture. */
     scrollTooFar(on: boolean) {
-      second = on ? far : near;
+      second = on ? (far ??= at(FAR)) : near;
       loose();
     },
     stop() {

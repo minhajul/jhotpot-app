@@ -189,8 +189,9 @@ h1 .two { margin: -.24em 0 0 auto; background: var(--blue); animation: join 1.1s
 .mark { font-size: .95rem; font-weight: 600; line-height: 1; white-space: nowrap; color: #a7b0b5; opacity: 0; padding-left: 26px; }
 .mark::before { content: ""; position: absolute; left: 4px; top: 45%; width: 16px; border-top: 2px solid; }
 
+/* The first rule is for browsers that don't know `scripting`. The others have the height from the first
+   moment, so that links to the parts below go to the right place. */
 .live.scene { height: 520svh; }
-/* From the first moment, so that links to the parts below go to the right place. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
   .scene { height: 520svh; }
 }
@@ -206,7 +207,8 @@ h1 .two { margin: -.24em 0 0 auto; background: var(--blue); animation: join 1.1s
 .bench p { max-width: 27em; }
 .bench h2 { margin-bottom: .35em; }
 .table { container-type: inline-size; grid-column: 2; grid-row: 1 / span 2; }
-/* As high as `draw` in lib/bench.ts makes it: 1140 rows of a picture that is 720 wide, beside the bars. */
+/* 1140 rows (a view of 600, moved down by 540 at most) of pictures that are 720 wide, with a gap and the
+   bars beside them. `draw` in lib/bench.ts follows this size. */
 .table canvas { width: 100%; height: calc((100cqw - max(44px, 13cqw) - 10px) * 1140 / 720); cursor: ns-resize; }
 .controls label { display: block; margin-top: 1.8em; font-weight: 700; }
 .readout { min-height: 7em; margin-block: .4em 1em; }
@@ -364,9 +366,6 @@ fieldset { border: 0; padding: 0; min-width: 0; display: grid; grid-template-col
 .cuts h2 { font-size: clamp(2.5rem, 4vw, 3.9rem); margin-bottom: .45em; }
 .cuts > div { padding-right: 1em; }
 .cut { display: grid; gap: 14px; padding-inline: 9%; border-radius: 20px; background: color-mix(in srgb, var(--ink) 11%, var(--ground)); overflow: hidden; }
-/* The room for its two canvases, until they are there. */
-.cut:empty::before, .cut:empty::after { content: ""; width: 100%; aspect-ratio: 330 / 140; }
-.cut:empty::after { aspect-ratio: 330 / 120; }
 .cut canvas { width: 100%; background: #fff; }
 .cut canvas:first-child { border-radius: 0 0 4px 4px; box-shadow: 0 5px 12px rgb(10 20 30 / .16); }
 .cut canvas:last-child { border-radius: 4px 4px 0 0; box-shadow: 0 -5px 12px rgb(10 20 30 / .1); }
