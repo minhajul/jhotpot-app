@@ -1,2 +1,4 @@
 /* The interactive parts need JavaScript. Without it, hide them instead of showing empty boxes. */
 .theme, .bench-wrap, .modes figure, .drawing figure, .words figure, .captures figure, .cuts figure, .captions > :last-child { display: none; }
+/* No room for the moving scene: some blockers stop scripts while the browser itself still allows them. */
+.scene { height: auto !important; }
