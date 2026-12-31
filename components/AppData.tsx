@@ -1,5 +1,5 @@
 import { ADDRESS } from '@/lib/address';
-import { AUTHOR, DESCRIPTION, DOWNLOAD, REPO } from '@/lib/site';
+import { AUTHOR, DESCRIPTION, DOWNLOAD, LICENSE, REPO } from '@/lib/site';
 
 /** Only what the page says too. Search engines don't want anything else in here. */
 const DATA = {
@@ -13,7 +13,7 @@ const DATA = {
   operatingSystem: 'macOS 14 or later',
   processorRequirements: 'Apple silicon (M1 or later)',
   downloadUrl: DOWNLOAD,
-  license: `${REPO}/blob/main/LICENSE`,
+  license: LICENSE,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
   author: { '@type': 'Person', ...AUTHOR },
 };
