@@ -1,14 +1,22 @@
 'use client';
 
 import { useRef } from 'react';
-import { drawCuts } from '@/lib/cuts';
+import { AFTER, BEFORE, WIDTH, drawCuts } from '@/lib/cuts';
 import { usePictures } from '@/lib/usePictures';
+
+/** Two empty pieces of paper that keep the room until the real ones are drawn. */
+const PAPER = (
+  <>
+    <canvas width={WIDTH} height={BEFORE} />
+    <canvas width={WIDTH} height={AFTER} />
+  </>
+);
 
 export function PdfCuts() {
   const plain = useRef<HTMLDivElement>(null);
   const clean = useRef<HTMLDivElement>(null);
 
-  usePictures((pictures) => {
+  usePictures(plain, (pictures) => {
     const cuts = drawCuts(pictures);
     plain.current!.replaceChildren(...cuts.plain);
     clean.current!.replaceChildren(...cuts.clean);
@@ -30,7 +38,9 @@ export function PdfCuts() {
           role="img"
           aria-label="Illustration: a page break that slices through a line of the ingredients list."
           ref={plain}
-        />
+        >
+          {PAPER}
+        </div>
         <figcaption>Cut at exactly A4</figcaption>
       </figure>
       <figure>
@@ -39,7 +49,9 @@ export function PdfCuts() {
           role="img"
           aria-label="Illustration: the same page break, moved up into the space above that line."
           ref={clean}
-        />
+        >
+          {PAPER}
+        </div>
         <figcaption>Cut by Jhotpot</figcaption>
       </figure>
     </section>

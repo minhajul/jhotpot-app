@@ -8,7 +8,7 @@ import { Toolbar } from './Toolbar';
 
 export function Drawing() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  usePictures((pictures) => startMarks(canvas.current!, pictures));
+  usePictures(canvas, (pictures) => startMarks(canvas.current!, pictures));
 
   return (
     <section className="drawing wrap" aria-labelledby="drawing-title">

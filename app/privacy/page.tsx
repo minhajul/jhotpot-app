@@ -3,7 +3,7 @@ import { Colophon } from '@/components/Colophon';
 import { Commands } from '@/components/Commands';
 import { Header } from '@/components/Header';
 import { Headline } from '@/components/Headline';
-import { REPO } from '@/lib/site';
+import { PRIVACY_UPDATED, REPO } from '@/lib/site';
 
 const title = 'Privacy policy: Jhotpot';
 const description = 'Jhotpot collects nothing and sends nothing. What you capture stays on your Mac.';
@@ -11,6 +11,7 @@ const description = 'Jhotpot collects nothing and sends nothing. What you captur
 export const metadata: Metadata = {
   title,
   description,
+  alternates: { canonical: '/privacy' },
   openGraph: {
     title,
     description,
@@ -18,6 +19,11 @@ export const metadata: Metadata = {
     images: [{ url: '/og.png', width: 1200, height: 630 }],
   },
 };
+
+const updated = new Date(PRIVACY_UPDATED).toLocaleDateString('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
 
 const REMOVE = `tccutil reset ScreenCapture com.jhotpot.app
 tccutil reset Accessibility com.jhotpot.app
@@ -41,7 +47,7 @@ export default function Privacy() {
           <p className="fine">
             Privacy policy
             <br />
-            Last updated <time dateTime="2026-12-26">26 December 2026</time>
+            Last updated <time dateTime={PRIVACY_UPDATED}>{updated}</time>
           </p>
         </div>
 

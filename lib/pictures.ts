@@ -67,13 +67,16 @@ const MOVES = [417, 344, 339, 341, 342, 317];
 /** Where the comparison finds the seams, for browsers that do not let us read the pictures. */
 const SEAMS = [99, 130, 129, 131, 131, 143];
 
+/** Reads and compares the pictures, in short tasks so that the page stays responsive. */
 async function capture() {
+  await nextTask(); // Drawing the page itself was a task.
   let y = 0;
   let last = readView(0);
   const shots: Shot[] = [{ y: 0, seam: 0, moved: 0 }];
   for (const move of MOVES) {
     await nextTask();
     const now = readView(y + move);
+    await nextTask();
     const match = align(last, now, shots.length > 1 ? STEP : FIRST);
     if (!match) break; // Same rule as the app: keep what fits, never guess.
     y += match.offset;
@@ -115,6 +118,7 @@ async function build(): Promise<Pictures> {
   };
 
   const { shots, compared } = await captureOrKnown();
+  tellCompared(compared);
   let tall: HTMLCanvasElement | undefined;
   return {
     scale,
@@ -138,5 +142,10 @@ async function build(): Promise<Pictures> {
   };
 }
 
+let tellCompared: (compared: boolean) => void;
+/** Whether the browser let us read the pictures. Waits until something needs them, but does not ask for them. */
+export const wereCompared = new Promise<boolean>((done) => (tellCompared = done));
+
 let pictures: Promise<Pictures> | undefined;
+/** Makes the pictures when they are first needed. */
 export const loadPictures = () => (pictures ??= build());

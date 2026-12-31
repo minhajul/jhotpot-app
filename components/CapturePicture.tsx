@@ -10,18 +10,22 @@ export function CapturePicture({
   capture,
   width = 300,
   ratio = CARD,
+  onDrawn,
 }: {
   capture: Capture;
   /** In pixels of the canvas. */
   width?: number;
   ratio?: number;
+  onDrawn?: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [pictures, setPictures] = useState<Pictures>();
-  usePictures(setPictures);
+  usePictures(canvas, setPictures);
 
   useEffect(() => {
-    if (pictures) drawCapture(canvas.current!, capture, pictures, width, ratio);
+    if (!pictures) return;
+    drawCapture(canvas.current!, capture, pictures, width, ratio);
+    onDrawn?.();
   }, [pictures, capture, width, ratio]);
 
   return <canvas ref={canvas} />;

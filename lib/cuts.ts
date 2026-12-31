@@ -4,7 +4,7 @@ import { splitPages } from './stitch';
 
 const W = PAGE.width;
 // The part that is shown: its width, and the rows before and after the page break.
-const [WIDTH, BEFORE, AFTER] = [330, 140, 120];
+export const [WIDTH, BEFORE, AFTER] = [330, 140, 120];
 // Where `splitPages` ends the first page, for browsers that do not let us read the pictures.
 const KNOWN_END = 995;
 
